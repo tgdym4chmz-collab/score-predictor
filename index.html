@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b7a4b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Score Predictor</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#14211b;--mute:#5d6b64;--line:#dbe2de;--acc:#0b7a4b;--on:#fff;--warn:#a1520a}
+@media(prefers-color-scheme:dark){:root{--bg:#101512;--card:#19201c;--ink:#e8efeb;--mute:#9aa9a1;--line:#2c3731;--acc:#3ecb8a;--on:#08130d;--warn:#f0b45b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,sans-serif;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:auto}h1{margin:0 0 4px;font-size:1.5rem}h2{font-size:1rem;margin:0 0 6px}p{margin:4px 0 12px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+textarea,input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}label{font-size:.75rem;color:var(--mute)}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:11px 16px;background:var(--acc);color:var(--on);cursor:pointer;margin-top:8px}
+button.alt{background:transparent;color:var(--acc);border:1px solid var(--line)}
+button.lnk{background:none;border:0;padding:0;margin:0;color:var(--acc);font-weight:600;text-decoration:underline;font-size:inherit;border-radius:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:transparent;color:var(--ink);margin:0;font-weight:400}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--on)}
+small{color:var(--mute)}.badge{color:var(--acc);font-weight:700;white-space:nowrap}
+.meta{display:block;color:var(--mute);font-size:.8rem;margin:-2px 0 6px}
+.line{font-size:.85rem;color:var(--mute);margin:4px 0}
+.warn{color:var(--warn)}
+.ask{border:1px dashed var(--acc);border-radius:8px;padding:8px 10px;margin:8px 0}
+.own{display:flex;align-items:center;gap:8px;margin-top:4px}.own input{width:6em}
+.edit{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+details.flags{font-size:.85rem;margin:6px 0;color:var(--mute)}details.flags summary{cursor:pointer;color:var(--warn)}
+details.flags ul{margin:4px 0 6px;padding-left:20px}
+.tabs{display:flex;gap:8px;margin:10px 0 12px}
+.tab{flex:1;margin:0;background:transparent;color:var(--acc);border:1px solid var(--line)}
+.tab[aria-selected=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:6px 3px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td input{width:4.2em;padding:4px 5px;font-size:16px}
+.pts{display:inline-block;margin-left:4px;font-weight:700;color:var(--acc)}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.big{font-size:2rem;font-weight:700;color:var(--ink)}
+</style></head><body><main>
+<h1>Score Predictor</h1>
+<p>3 points for the exact score, 1 for the right result, one game doubled.</p>
+<div class="tabs" role="tablist">
+ <button class="tab" role="tab" id="tabP" aria-selected="true">Predict</button>
+ <button class="tab" role="tab" id="tabR" aria-selected="false">Results</button>
+</div>
+
+<div id="viewP">
+ <p id="status" class="line" role="status"></p>
+ <section class="card"><h2>1. Paste the fixtures</h2>
+  <textarea id="fx" rows="6" placeholder="Paste the fixtures from the email here. Everything else happens automatically."></textarea>
+  <button class="alt" id="clear">Clear</button>
+  <div id="msg" class="line" role="status"></div>
+ </section>
+ <div id="games"></div>
+ <section class="card" id="out" hidden><h2>2. Your reply</h2>
+  <textarea id="reply" rows="11"></textarea>
+  <button id="copy">Copy reply</button> <span id="copied" class="line" role="status"></span>
+  <p><small>Suggestions come from the bookmakers' odds. Exact scores are hard to hit, so expect plenty of misses. Team news is for information only and does not change the suggestions.</small></p>
+ </section>
+ <p class="line"><button class="lnk" id="forget">Forget the team names I've confirmed</button></p>
+</div>
+
+<div id="viewR" hidden>
+ <section class="card"><h2>Season total</h2><div id="totals"></div></section>
+ <div id="weeks"></div>
+ <section class="card"><h2>Backup</h2>
+  <p>Your picks are kept only in this browser. Save a backup now and then, and use it to move to a new phone or browser.</p>
+  <button id="export">Export backup</button> <button class="alt" id="importBtn">Import backup</button>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <div id="bmsg" class="line" role="status"></div>
+ </section>
+</div>
+</main>
+<script>
+'use strict';
+/* ------------------------------------------------------------------ storage */
+const STORE='sp-state-v1',PICKS='sp-picks-v1',MANUAL='sp-results-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let state=Object.assign({fx:'',edits:{},mine:{},remember:{},choose:{}},load(STORE,{}));
+let picks=load(PICKS,{}),manual=load(MANUAL,{});
+const saveState=()=>keep(STORE,state);
+let ODDS={updated:null,games:[]},INJ={teams:{}},RES={results:[]},INJIDX={};
+let dataMsg='Loading the latest odds…',lastLoad=0,fixtures=[],G=[];
+const openEd=new Set();
+
+/* ------------------------------------------------------------------ team names */
+// Canonical name | other names people use. Spelling, "FC", "&" and "Utd" are handled automatically.
+const TEAM_LIST=`Arsenal|gunners
+Aston Villa|villa|avfc
+Bournemouth|cherries
+Brentford|bees
+Brighton and Hove Albion|brighton|brighton hove albion|seagulls|bha
+Burnley|clarets
+Chelsea|cfc
+Crystal Palace|palace|cpfc
+Everton|toffees|efc
+Fulham|ffc
+Ipswich Town|ipswich
+Leeds United|leeds|lufc
+Leicester City|leicester|foxes|lcfc
+Liverpool|lfc
+Manchester City|man city|city|mcfc|man c|manchester c
+Manchester United|man united|man utd|mufc|man u|manchester u
+Newcastle United|newcastle|toon|nufc
+Nottingham Forest|forest|nottm forest|notts forest|nott forest|nottingham f|nffc
+Southampton|saints|soton
+Sunderland|safc|black cats
+Tottenham Hotspur|spurs|tottenham|thfc
+West Ham United|west ham|hammers|whu
+Wolverhampton Wanderers|wolves|wolverhampton
+Sheffield United|sheff united|sheffield u|blades
+Sheffield Wednesday|sheff wed|sheffield wed|owls
+Luton Town|luton
+Watford|hornets
+Norwich City|norwich|canaries
+West Bromwich Albion|west brom|wba|baggies|west bromwich
+Middlesbrough|boro|middlesboro
+Coventry City|coventry
+Hull City|hull
+Stoke City|stoke
+Swansea City|swansea|swans
+Cardiff City|cardiff
+Bristol City|bristol c
+Blackburn Rovers|blackburn
+Preston North End|preston|pne
+Millwall
+Queens Park Rangers|qpr
+Derby County|derby
+Plymouth Argyle|plymouth|argyle
+Portsmouth|pompey
+Oxford United|oxford
+Wrexham
+Charlton Athletic|charlton
+Birmingham City|birmingham
+Bolton Wanderers|bolton
+Barnsley
+Huddersfield Town|huddersfield
+Reading
+Wigan Athletic|wigan
+Rotherham United|rotherham
+Peterborough United|peterborough|posh
+Stockport County|stockport
+Leyton Orient|orient
+Lincoln City|lincoln
+Wycombe Wanderers|wycombe
+Exeter City|exeter
+Mansfield Town|mansfield
+Burton Albion|burton
+Northampton Town|northampton
+Cambridge United|cambridge
+Doncaster Rovers|doncaster
+Bradford City|bradford
+Port Vale
+Bristol Rovers
+Blackpool
+Shrewsbury Town|shrewsbury
+Stevenage
+Crawley Town|crawley
+AFC Wimbledon|wimbledon
+Milton Keynes Dons|mk dons
+Salford City|salford
+Notts County
+Chesterfield
+Barrow
+Gillingham
+Walsall
+Tranmere Rovers|tranmere
+Accrington Stanley|accrington
+Fleetwood Town|fleetwood
+Swindon Town|swindon
+Colchester United|colchester
+Grimsby Town|grimsby
+Carlisle United|carlisle
+Harrogate Town|harrogate
+Newport County|newport
+Cheltenham Town|cheltenham
+Crewe Alexandra|crewe
+Bromley`;
+const STOP=new Set(['fc','afc','the','cf']);
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+ .replace(/&/g,' and ').replace(/['’`.]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ')
+ .filter(t=>t&&!STOP.has(t)).map(t=>t==='utd'?'united':t).join(' ')}
+const ALIAS={};
+for(const l of TEAM_LIST.split('\n')){const [name,...more]=l.split('|').map(s=>s.trim());
+ for(const a of [name,...more]){const n=norm(a);if(n&&!ALIAS[n])ALIAS[n]=name}}
+// Any name used by the data feeds becomes a known team too.
+function canon(name){const n=norm(name);if(!n)return '';if(!ALIAS[n])ALIAS[n]=name;return ALIAS[n]}
+function prefixMatch(tk,ct){const used=ct.map(()=>false);
+ return tk.every(t=>{const i=ct.findIndex((c,j)=>!used[j]&&(c===t||(t.length>=3&&c.startsWith(t))));
+  if(i<0)return false;used[i]=true;return true})}
+function lev(a,b){const d=Array.from({length:b.length+1},(_,j)=>j);
+ for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];
+  d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+// Possible teams for a name. Strict mode trusts nicknames and remembered answers first;
+// broad mode ignores them (used when the strict guess finds no game).
+function cands(text,broad){const n=norm(text);if(!n)return [];
+ if(!broad){if(state.remember[n])return [state.remember[n]];if(ALIAS[n])return [ALIAS[n]]}
+ const tk=n.split(' '),out=new Set();
+ for(const [a,c] of Object.entries(ALIAS))if(prefixMatch(tk,a.split(' ')))out.add(c);
+ if(!out.size&&n.length>=4)for(const [a,c] of Object.entries(ALIAS))if(lev(n,a)<=(n.length>=7?2:1))out.add(c);
+ return [...out]}
+function teamScore(s){const n=norm(s);if(!n)return 0;if(state.remember[n]||ALIAS[n])return 3;
+ const tk=n.split(' ');for(const a of Object.keys(ALIAS))if(prefixMatch(tk,a.split(' ')))return 2;return 0}
+
+/* ------------------------------------------------------------------ reading the pasted fixtures */
+const SEP=/^(?:v|vs|v\.|vs\.|versus)$/i;
+const NOISE=[/\([^)]*\)|\[[^\]]*\]/g,
+ /\b\d{1,2}[:.]\d{2}\s*(?:am|pm)?\b/gi,/\b\d{1,2}\s*(?:am|pm)\b/gi,
+ /\b\d{1,4}[\/.]\d{1,2}(?:[\/.]\d{2,4})?\b/g,/\b\d+\s*[-–]\s*\d+\b/g,/\?+\s*[-–]\s*\?+/g,
+ /\b\d{1,2}(?:st|nd|rd|th)\b/gi,
+ /(?<!sheffield\s{0,3})\b(?:mon|tues?|wed|thu|thur|thurs|fri|sat|sun)(?:day|sday|nesday|rsday|urday)?\b\.?/gi,
+ /\b(?:january|jan|february|feb|march|mar|april|apr|may|june|jun|july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)\b\.?/gi,
+ /\b(?:emirates\s+)?fa\s+cup\b|\bpremier\s+league\b|\b(?:first|second|third|fourth|fifth|sixth|1st|2nd|3rd|4th|5th|6th)?\s*round\b|\bkick[\s-]?off\b|\bk\/?o\b|\blive\s+on\b|\b(?:sky\s+sports(?:\s+(?:main\s+event|premier\s+league|football))?|tnt\s+sports(?:\s+\d)?|bbc(?:\s+one|\s+two)?|itv\d?|amazon\s+prime|prime\s+video|bt\s+sport|tv)\b/gi,
+ /\b\d+\b/g];
+function clean(s){for(const r of NOISE)s=s.replace(r,' ');
+ return s.replace(/\s+/g,' ').replace(/^[\s.,:;)\]\-–—]+|[\s.,:;(\[\-–—]+$/g,'').trim()}
+// Keep a side whole if it looks like a team; otherwise cut it down to the part that does.
+function trimSide(s,fromEnd){const w=s.split(' ').filter(Boolean);
+ if(teamScore(s)>0||w.length<=3)return s;
+ let best=null;for(let n=Math.min(5,w.length);n>=1;n--){const sub=(fromEnd?w.slice(-n):w.slice(0,n)).join(' '),sc=teamScore(sub);
+  if(sc>(best?best.sc:0))best={sub,sc}}
+ return best?best.sub:(fromEnd?w.slice(-3):w.slice(0,3)).join(' ')}
+function scan(text){const w=text.split(' '),found=[];let i=0;
+ while(i<w.length){let hit=0;for(let n=Math.min(4,w.length-i);n>=1;n--)if(teamScore(w.slice(i,i+n).join(' '))===3){hit=n;break}
+  if(hit){found.push(w.slice(i,i+hit).join(' '));i+=hit}else i++}
+ return found}
+function parse(text){
+ const raw=text.split(/\r?\n/).map(l=>l.replace(/[*•·►▶>_~#=]/g,' ').replace(/^\s*[-–—]\s+/,''));
+ const L=[];
+ for(let i=0;i<raw.length;i++){const t=raw[i].trim();if(!t)continue;
+  if(SEP.test(t)&&L.length){let j=i+1;while(j<raw.length&&!raw[j].trim())j++;
+   if(j<raw.length){L[L.length-1]+=' v '+raw[j].trim();i=j;continue}}
+  L.push(raw[i])}
+ const out=[],seen=new Set();
+ const add=(h,a)=>{h=(h||'').trim();a=(a||'').trim();const nh=norm(h),na=norm(a);
+  if(!nh||!na||nh===na||(nh==='home'&&na==='away'))return;
+  if(!teamScore(h)&&!teamScore(a))return; // neither side is a team we know: not a fixture
+  const key=nh+'|'+na;if(seen.has(key))return;seen.add(key);out.push({home:h,away:a,key})};
+ for(const line of L){
+  const cells=line.split(/\t+|\s*\|\s*| {3,}/).map(clean).filter(Boolean);if(!cells.length)continue;
+  const si=cells.findIndex(c=>SEP.test(c));
+  if(si>0&&si<cells.length-1){add(trimSide(cells[si-1],1),trimSide(cells[si+1],0));continue}
+  const joined=cells.join(' ');
+  const m=joined.match(/^(.*?)\s+(?:vs\.?|v\.?|versus)\s+(.*)$/i)||joined.match(/^(.*?)\s+[-–—]\s+(.*)$/);
+  if(m){add(trimSide(m[1],1),trimSide(m[2],0));continue}
+  const tc=cells.filter(c=>teamScore(c)>=2);
+  if(tc.length>=2){add(tc[0],tc[1]);continue}
+  const f=scan(joined);if(f.length===2)add(f[0],f[1])}
+ if(!out.length){const t=L.map(clean).filter(c=>teamScore(c)===3);for(let i=0;i+1<t.length;i+=2)add(t[i],t[i+1])}
+ return out}
+
+/* ------------------------------------------------------------------ matching fixtures to odds */
+const now=()=>Date.now(),HOUR=36e5,DAY=864e5;
+const upcoming=g=>Date.parse(g.kickoff)>now()-3*HOUR;
+function findGames(ch,ca){const m=[];
+ for(const g of G){if(ch.includes(g.hc)&&ca.includes(g.ac))m.push({g,swap:false});
+  else if(ch.includes(g.ac)&&ca.includes(g.hc))m.push({g,swap:true})}
+ return bestPerPair(m)}
+function bestPerPair(m){const by=new Map();
+ m.sort((x,y)=>(upcoming(y.g)-upcoming(x.g))||(Date.parse(x.g.kickoff)-Date.parse(y.g.kickoff)));
+ for(const x of m){const k=[x.g.hc,x.g.ac].sort().join('|');if(!by.has(k))by.set(k,x)}
+ return [...by.values()]}
+function resolve(f){
+ const c=state.choose[f.key];
+ if(c&&now()-c.t<10*DAY){if(!c.id)return {st:'none'};const g=G.find(x=>x.id===c.id);if(g)return {st:'ok',g,swap:c.swap}}
+ if(!G.length)return {st:'none'};
+ const sh=cands(f.home,false),sa=cands(f.away,false);
+ let m=findGames(sh,sa);
+ const bh=cands(f.home,true),ba=cands(f.away,true);
+ if(!m.length)m=findGames(bh,ba);
+ if(!m.length&&!bh.length!==!ba.length){ // one side recognised, the other not: does that team have one game?
+  const known=bh.length?bh:ba,homeKnown=!!bh.length;
+  const m3=bestPerPair(G.filter(g=>known.includes(g.hc)||known.includes(g.ac))
+   .map(g=>({g,swap:homeKnown?!known.includes(g.hc):known.includes(g.hc)})));
+  if(m3.length===1)m=m3;else if(m3.length>1)return {st:'ask',opts:m3}}
+ if(m.length===1)return {st:'ok',...m[0]};
+ if(m.length>1)return {st:'ask',opts:m};
+ if(bh.length&&ba.length)return {st:'none'};
+ return {st:'unknown',opts:G.filter(upcoming).map(g=>({g,swap:false}))}}
+
+/* ------------------------------------------------------------------ prediction maths (unchanged) */
+function odds(s){s=(s||'').trim().toLowerCase();if(!s)return null;if(s==='evs'||s==='evens')return 2;
+ let m=s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);if(m)return +m[2]>0?1+m[1]/m[2]:NaN;
+ const n=Number(s);return n>1?n:NaN}
+function grid(h,a){const P=l=>{const r=[Math.exp(-l)];for(let i=1;i<=10;i++)r.push(r[i-1]*l/i);return r};
+ const x=P(h),y=P(a),g=[],rho=-0.08;let t=0;
+ for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){let c=1;
+  if(!i&&!j)c=1-h*a*rho;else if(!i&&j===1)c=1+h*rho;else if(i===1&&!j)c=1+a*rho;else if(i===1&&j===1)c=1-rho;
+  const p=x[i]*y[j]*c;t+=p;g.push({h:i,a:j,p})}
+ g.forEach(s=>s.p/=t);return g}
+const res=s=>s.h>s.a?0:s.h===s.a?1:2;
+function solve(target,over){let best={l:1e9};
+ const test=(h,a)=>{const g=grid(h,a),r=[0,0,0];let o=0;for(const s of g){r[res(s)]+=s.p;if(s.h+s.a>2)o+=s.p}
+  let l=r.reduce((t,v,i)=>t+(v-target[i])**2,0)+(over!=null?(o-over)**2:0.002*(h+a-2.75)**2);
+  if(l<best.l)best={l,h,a,g,r}};
+ for(let h=.2;h<=4.5;h+=.1)for(let a=.2;a<=4.5;a+=.1)test(h,a);
+ const c={h:best.h,a:best.a};
+ for(let h=c.h-.1;h<=c.h+.1;h+=.01)for(let a=c.a-.1;a<=c.a+.1;a+=.01)if(h>0&&a>0)test(h,a);
+ best.picks=best.g.map(s=>({...s,ev:best.r[res(s)]+2*s.p})).sort((x,y)=>y.ev-x.ev).slice(0,3);return best}
+const solved=new Map();
+function calc(v){
+ const p=['oh','od','oa','ov','un'].map(k=>odds(v[k]));
+ if(p.some(Number.isNaN))return {err:'Check the odds: use 2.50, 6/4 or evs.'};
+ const [h,d,a,ov,un]=p;if(!h||!d||!a)return {};
+ const inv=[1/h,1/d,1/a],t=inv[0]+inv[1]+inv[2];
+ if(t<.97||t>1.35)return {err:'Those three prices do not look like one match. Please check them.'};
+ // Fix: an under-2.5 price on its own is now used too.
+ const over=ov&&un?(1/ov)/(1/ov+1/un):ov?(1/ov)/1.05:un?1-(1/un)/1.05:null;
+ const k=inv.join()+'|'+over;
+ if(!solved.has(k)){const s=solve(inv.map(x=>x/t),over);solved.set(k,{r:s.r,picks:s.picks,g:s.g})}
+ return {out:solved.get(k)}}
+
+/* ------------------------------------------------------------------ working out each game */
+const FIELDS=['oh','od','oa','ov','un'];
+function oddsVals(f){const e=state.edits[f.key]||{},g=f.g,b={};
+ if(g){b.oh=g[f.swap?'a':'h'];b.od=g.d;b.oa=g[f.swap?'h':'a'];b.ov=g.over;b.un=g.under}
+ const v={};for(const k of FIELDS)v[k]=k in e?e[k]:(b[k]!=null?b[k].toFixed(2):'');return v}
+function compute(f){f.v=oddsVals(f);f.edited=Object.keys(state.edits[f.key]||{}).length>0;
+ const c=calc(f.v);f.out=c.out||null;f.err=c.err||''}
+function process(){
+ G=(ODDS.games||[]).map(g=>({...g,hc:canon(g.home),ac:canon(g.away)}));
+ fixtures=parse(state.fx).map(f=>{Object.assign(f,resolve(f));compute(f);return f});
+ if(fixtures.length){const keys=new Set(fixtures.map(f=>f.key));
+  for(const o of [state.edits,state.mine])for(const k of Object.keys(o))if(!keys.has(k))delete o[k]}}
+const SCORE=/^\s*(\d{1,2})\s*[-–:]\s*(\d{1,2})\s*$/;
+const normScore=s=>{const m=SCORE.exec(s||'');return m?(+m[1])+'-'+(+m[2]):''};
+const appPick=f=>f.out?f.out.picks[0].h+'-'+f.out.picks[0].a:'';
+const pick=f=>normScore(state.mine[f.key])||appPick(f);
+function evOf(f,sc){if(!f.out||!sc)return -1;const [h,a]=sc.split('-').map(Number);
+ const c=f.out.g.find(s=>s.h===h&&s.a===a);return f.out.r[res({h,a})]+2*(c?c.p:0)}
+const bestIdx=fn=>fixtures.reduce((b,f,i)=>{const v=fn(f);return v>=0&&(b<0||v>fn(fixtures[b]))?i:b},-1);
+// Fix: the double now goes on the game where the score you are actually sending is worth most.
+const myDouble=()=>bestIdx(f=>evOf(f,pick(f)));
+const appDouble=()=>bestIdx(f=>f.out?f.out.picks[0].ev:-1);
+function sides(f){if(f.g)return f.swap?[f.g.ac,f.g.hc]:[f.g.hc,f.g.ac];
+ const one=t=>{const c=cands(t,false);return c.length===1?c[0]:''};return [one(f.home),one(f.away)]}
+
+/* ------------------------------------------------------------------ dates */
+const TZ='Europe/London';
+const fmtKick=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const fmtDay=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'short',day:'numeric',month:'short'});
+const kick=iso=>fmtKick.format(new Date(iso)).replace(',','');
+function ago(iso){const m=Math.round((now()-Date.parse(iso))/6e4);
+ return m<2?'just now':m<60?m+' minutes ago':m<120?'1 hour ago':m<2880?Math.round(m/60)+' hours ago':Math.round(m/1440)+' days ago'}
+function weekOf(iso){const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(iso?new Date(iso):new Date());
+ const d=new Date(p+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
+const weekLabel=w=>fmtDay.format(new Date(w+'T12:00:00Z'));
+function season(w){const y=+w.slice(0,4),m=+w.slice(5,7),s=m>=7?y:y-1;return s+'/'+String(s+1).slice(2)}
+
+/* ------------------------------------------------------------------ drawing the Predict view */
+function status(){
+ $('status').innerHTML=dataMsg+((ODDS.notes||[]).length?'<br><span class="warn">'+ODDS.notes.map(esc).join('<br>')+'</span>':'');
+ const n=fixtures.length;
+ if(!state.fx.trim()){$('msg').textContent='';return}
+ if(!n){$('msg').textContent='No games found yet. Paste the fixtures from the email, one game per line.';return}
+ const priced=fixtures.filter(f=>f.out).length,ask=fixtures.filter(f=>f.st==='ask'||f.st==='unknown').length;
+ $('msg').innerHTML='Found '+n+' game'+(n>1?'s':'')+' · '+priced+' with odds'+(ask?' · <span class="warn">'+ask+' need'+(ask>1?'':'s')+' you to pick the right game</span>':'')}
+function oddsLine(i){const f=fixtures[i],v=f.v,ed='<button class="lnk ed" data-i="'+i+'">'+(openEd.has(f.key)?'hide':'edit')+'</button>';
+ if(!v.oh&&!v.od&&!v.oa){
+  if(f.st==='ask'||f.st==='unknown')return '';
+  return '<span class="warn">No odds yet for this game.</span> <button class="lnk ed" data-i="'+i+'">'+(openEd.has(f.key)?'hide':'type odds in')+'</button>'}
+ const d=x=>x?esc(x):'–';
+ return 'Home '+d(v.oh)+' · Draw '+d(v.od)+' · Away '+d(v.oa)+
+  (v.ov||v.un?' · Over 2.5 '+d(v.ov)+' · Under 2.5 '+d(v.un):' · <span class="warn">no over/under 2.5 odds</span>')+
+  (f.edited?' · <b>your edits</b>':f.g&&f.g.books?' · '+f.g.books+' bookmaker'+(f.g.books>1?'s':''):'')+' · '+ed}
+function flags(f){const [h,a]=sides(f),parts=[];
+ for(const [t,label] of [[h,f.home],[a,f.away]])if(t&&INJIDX[t]&&INJIDX[t].length)parts.push({label,list:INJIDX[t]});
+ if(!parts.length)return '';
+ const say=x=>x.n||(x.s==='doubtful'&&x.c!=null?x.c+'% chance of playing':x.s);
+ return '<details class="flags"><summary>⚠ Team news: '+parts.map(p=>esc(p.label)+' '+p.list.length).join(' · ')+'</summary>'+
+  parts.map(p=>'<b>'+esc(p.label)+'</b><ul>'+p.list.map(x=>'<li>'+esc(x.p)+' – '+esc(say(x))+'</li>').join('')+'</ul>').join('')+
+  '<small>For information only. The odds should already allow for this.</small></details>'}
+function card(f,i){const g=f.g;
+ let h='<section class="card"><h2>'+esc(f.home)+' v '+esc(f.away)+' <span class="badge" id="d'+i+'"></span></h2>';
+ if(g){const differ=f.swap||norm(f.home)!==norm(g.home)||norm(f.away)!==norm(g.away);
+  h+='<span class="meta">'+esc(g.comp)+' · '+kick(g.kickoff)+(differ?' · '+esc(g.home+' v '+g.away):'')+
+   (f.swap?' (home and away are the other way round in the email, so the suggestions follow the email)':'')+'</span>'}
+ if(f.st==='ask'||f.st==='unknown'){
+  h+='<div class="ask"><b>'+(f.st==='ask'?'Which game is this?':'I couldn\'t find this game. Is it one of these?')+'</b><div class="chips">'+
+   f.opts.map(o=>'<button class="chip opt" data-i="'+i+'" data-id="'+esc(o.g.id)+'" data-swap="'+(o.swap?1:0)+'">'+
+    esc(o.g.home+' v '+o.g.away)+' <small>'+esc(kick(o.g.kickoff))+'</small></button>').join('')+
+   '<button class="chip opt" data-i="'+i+'" data-id="">None of these</button></div><small>I\'ll remember your answer.</small></div>'}
+ h+='<div class="line" id="o'+i+'">'+oddsLine(i)+'</div>'+flags(f)+'<div id="r'+i+'"></div>'+
+  '<label class="own">Your own score <input data-i="'+i+'" data-k="mine" value="'+esc(state.mine[f.key]||'')+'" placeholder="e.g. 2-1" autocomplete="off"></label>';
+ const inp=(k,l,ph)=>'<label>'+l+'<input data-i="'+i+'" data-k="'+k+'" value="'+esc(f.v[k])+'" placeholder="'+ph+'" autocomplete="off"></label>';
+ h+='<div class="edit" id="e'+i+'"'+(openEd.has(f.key)?'':' hidden')+'><div class="row">'+inp('oh','Home win','e.g. 6/4')+inp('od','Draw','e.g. 12/5')+inp('oa','Away win','e.g. 7/4')+
+  '</div><div class="row">'+inp('ov','Over 2.5','e.g. 4/5')+inp('un','Under 2.5','e.g. evs')+'<span></span></div>'+
+  (f.edited?'<button class="lnk reset" data-i="'+i+'">Go back to the latest odds</button>':'<small>Change any price to override it. Fractions (6/4), decimals (2.50) and evs all work.</small>')+'</div></section>';
+ return h}
+function result(i){const f=fixtures[i],el=$('r'+i);
+ if(f.err){el.innerHTML='<p class="warn">'+f.err+'</p>';return}
+ if(!f.out){el.innerHTML='';return}
+ const pc=x=>Math.round(x*100)+'%',cur=pick(f);
+ el.innerHTML='<small>Home '+pc(f.out.r[0])+' · Draw '+pc(f.out.r[1])+' · Away '+pc(f.out.r[2])+'</small><div class="chips">'+
+  f.out.picks.map(s=>{const v=s.h+'-'+s.a;return '<button class="chip sc" data-i="'+i+'" data-v="'+v+'" aria-pressed="'+(cur===v)+'"><b>'+v+'</b> '+pc(s.p)+' exact · '+s.ev.toFixed(2)+' pts</button>'}).join('')+'</div>'}
+function summary(){const d=myDouble();fixtures.forEach((f,i)=>{const b=$('d'+i);if(b)b.textContent=i===d?'★ Suggested double':''});
+ $('out').hidden=!fixtures.length;if(!fixtures.length)return;
+ $('reply').value='Hi,\n\n'+fixtures.map(f=>f.home+' v '+f.away+' '+(pick(f)||'?-?')).join('\n')+
+  (d>=0?'\n\nDouble: '+fixtures[d].home+' v '+fixtures[d].away:'')+'\n\nKind regards'}
+function render(){$('games').innerHTML=fixtures.map(card).join('');fixtures.forEach((f,i)=>result(i));summary();status()}
+
+/* ------------------------------------------------------------------ Predict view events */
+let timer=0;
+$('fx').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{state.fx=$('fx').value;$('copied').textContent='';process();render();saveState()},250)});
+$('clear').onclick=()=>{state.fx='';state.edits={};state.mine={};$('fx').value='';$('copied').textContent='';process();render();saveState();$('fx').focus()};
+$('forget').onclick=()=>{if(!confirm('Forget every team name and game you have confirmed?'))return;state.remember={};state.choose={};saveState();process();render()};
+$('games').addEventListener('change',e=>{const t=e.target,d=t.dataset;if(!d.k)return;const i=+d.i,f=fixtures[i];if(!f)return;
+ if(d.k==='mine'){if(t.value.trim())state.mine[f.key]=t.value.trim();else delete state.mine[f.key]}
+ else(state.edits[f.key]||(state.edits[f.key]={}))[d.k]=t.value.trim();
+ compute(f);$('o'+i).innerHTML=oddsLine(i);result(i);summary();status();saveState()});
+$('games').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,f=fixtures[i];if(!f)return;
+ if(b.classList.contains('ed')){openEd.has(f.key)?openEd.delete(f.key):openEd.add(f.key);$('e'+i).hidden=!openEd.has(f.key);$('o'+i).innerHTML=oddsLine(i);return}
+ if(b.classList.contains('reset')){delete state.edits[f.key];compute(f);render();saveState();return}
+ if(b.classList.contains('opt')){const id=b.dataset.id,swap=b.dataset.swap==='1';
+  if(!id)state.choose[f.key]={id:null,t:now()};
+  else{state.choose[f.key]={id,swap,t:now()};const g=G.find(x=>x.id===id);
+   const learn=(text,team)=>{const c=cands(text,false);if(c.length!==1||c[0]!==team)state.remember[norm(text)]=team};
+   if(g){learn(f.home,swap?g.ac:g.hc);learn(f.away,swap?g.hc:g.ac)}}
+  saveState();process();render();return}
+ if(b.classList.contains('sc')){state.mine[f.key]=b.dataset.v;const inp=document.querySelector('input[data-i="'+i+'"][data-k="mine"]');if(inp)inp.value=b.dataset.v;
+  result(i);summary();saveState()}});
+function savePicks(){
+ const kicks=fixtures.filter(f=>f.g).map(f=>f.g.kickoff).sort(),w=weekOf(kicks[0]);
+ picks[w]={saved:new Date().toISOString(),dbl:myDouble(),appDbl:appDouble(),games:fixtures.map(f=>({
+  home:f.home,away:f.away,id:f.g?f.g.id:null,comp:f.g?f.g.comp:null,kickoff:f.g?f.g.kickoff:null,
+  rh:f.g?f.g.hc:null,ra:f.g?f.g.ac:null,swap:!!f.swap,app:appPick(f),mine:pick(f)}))};
+ keep(PICKS,picks);return weekLabel(w)}
+$('copy').onclick=()=>{const w=savePicks(),say=t=>$('copied').textContent=t;
+ const text=$('reply').value,ok=()=>say('Copied. Saved as your picks for the week of '+w+'.');
+ const fallback=()=>{$('reply').select();say('Select the text above and copy it. Saved as your picks for the week of '+w+'.')};
+ navigator.clipboard?navigator.clipboard.writeText(text).then(ok,fallback):fallback()};
+
+/* ------------------------------------------------------------------ Results view */
+const pts=(p,sc)=>{if(!p||!sc)return null;const [a,b]=p.split('-').map(Number),[x,y]=sc.split('-').map(Number);
+ return a===x&&b===y?3:Math.sign(a-b)===Math.sign(x-y)?1:0};
+function autoResult(g){if(!g.rh)return '';
+ const r=(RES.results||[]).find(r=>r.id===g.id)||(RES.results||[]).find(r=>r.hc===g.rh&&r.ac===g.ra&&(!g.kickoff||Math.abs(Date.parse(r.kickoff)-Date.parse(g.kickoff))<2*DAY));
+ return r?(g.swap?r.as+'-'+r.hs:r.hs+'-'+r.as):''}
+function resultOf(w,n,g){const m=normScore(manual[w+'|'+n]);if(m)return {sc:m,auto:false};const a=autoResult(g);return {sc:a,auto:!!a}}
+function renderTracker(){
+ const weeks=Object.keys(picks).sort().reverse(),S={};let html='';
+ for(const w of weeks){const P=picks[w];let ta=0,tm=0,wait=0;
+  const rows=P.games.map((g,n)=>{const r=resultOf(w,n,g),dA=P.appDbl===n?2:1,dM=P.dbl===n?2:1,pa=pts(g.app,r.sc),pm=pts(g.mine,r.sc);
+   if(r.sc){ta+=(pa||0)*dA;tm+=(pm||0)*dM}else wait++;
+   const tag=(p,d)=>p==null?'':'<span class="pts">+'+p*d+'</span>';
+   return '<tr><td>'+esc(g.home)+' v '+esc(g.away)+'</td>'+
+    '<td><input data-w="'+w+'" data-n="'+n+'" data-f="res" value="'+esc(r.sc)+'" placeholder="–" aria-label="Actual score">'+(r.auto?'<br><small>auto</small>':'')+'</td>'+
+    '<td>'+esc(g.app||'–')+(dA>1?' <span class="badge">★</span>':'')+tag(pa,dA)+'</td>'+
+    '<td><input data-w="'+w+'" data-n="'+n+'" data-f="mine" value="'+esc(g.mine)+'" aria-label="Your pick">'+(dM>1?' <span class="badge">★</span>':'')+tag(pm,dM)+'</td></tr>'}).join('');
+  const s=S[season(w)]||(S[season(w)]={app:0,mine:0,weeks:0});s.app+=ta;s.mine+=tm;s.weeks++;
+  html+='<section class="card"><h2>Week of '+weekLabel(w)+'</h2><p>App <b>'+ta+'</b> pts · You <b>'+tm+'</b> pts'+(wait?' · '+wait+' game'+(wait>1?'s':'')+' waiting for a score':'')+'</p>'+
+   '<table><thead><tr><th>Game</th><th>Score</th><th>App</th><th>You</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+   '<p class="line">★ = double. Scores marked "auto" were filled in for you; type over any score to correct it.</p>'+
+   '<button class="lnk del" data-w="'+w+'">Delete this week</button></section>'}
+ $('weeks').innerHTML=html||'<section class="card"><p>Nothing here yet. Your picks are saved each time you press <b>Copy reply</b>.</p></section>';
+ const cur=season(weekOf()),c=S[cur]||{app:0,mine:0,weeks:0},others=Object.keys(S).filter(k=>k!==cur).sort().reverse();
+ $('totals').innerHTML='<p>'+cur+' season · '+c.weeks+' week'+(c.weeks===1?'':'s')+'</p><div class="tot"><div><div class="big">'+c.app+'</div><small>App</small></div><div><div class="big">'+c.mine+'</div><small>You</small></div></div>'+
+  (others.length?'<p class="line">'+others.map(k=>k+': App '+S[k].app+' · You '+S[k].mine).join('<br>')+'</p>':'')}
+$('weeks').addEventListener('change',e=>{const d=e.target.dataset;if(!d.f)return;const v=e.target.value.trim();
+ if(d.f==='res'){if(v)manual[d.w+'|'+d.n]=v;else delete manual[d.w+'|'+d.n];keep(MANUAL,manual)}
+ else{picks[d.w].games[+d.n].mine=normScore(v)||v;keep(PICKS,picks)}
+ renderTracker()});
+$('weeks').addEventListener('click',e=>{const b=e.target.closest('button.del');if(!b)return;const w=b.dataset.w;
+ if(!confirm('Delete the week of '+weekLabel(w)+'? This cannot be undone unless you have a backup.'))return;
+ delete picks[w];for(const k of Object.keys(manual))if(k.startsWith(w+'|'))delete manual[k];keep(PICKS,picks);keep(MANUAL,manual);renderTracker()});
+$('export').onclick=()=>{const data={app:'score-predictor',version:1,exported:new Date().toISOString(),picks,manual,remember:state.remember};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+ a.download='score-predictor-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);$('bmsg').textContent='Backup saved to your downloads.'};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{const b=JSON.parse(await file.text());if(b.app!=='score-predictor'||typeof b.picks!=='object')throw 0;
+  const n=Object.keys(b.picks).length;
+  if(!confirm('Import '+n+' week'+(n===1?'':'s')+' from this backup? Weeks already here with the same date will be replaced by the backup\'s version; other weeks are kept.'))return;
+  Object.assign(picks,b.picks);Object.assign(manual,b.manual||{});Object.assign(state.remember,b.remember||{});
+  keep(PICKS,picks);keep(MANUAL,manual);saveState();renderTracker();$('bmsg').textContent='Imported '+n+' week'+(n===1?'':'s')+'.'}
+ catch(err){$('bmsg').textContent='That file doesn\'t look like a Score Predictor backup.'}};
+
+/* ------------------------------------------------------------------ tabs and data loading */
+function show(which){const r=which==='R';$('viewP').hidden=r;$('viewR').hidden=!r;
+ $('tabP').setAttribute('aria-selected',!r);$('tabR').setAttribute('aria-selected',r);if(r)renderTracker()}
+$('tabP').onclick=()=>show('P');$('tabR').onclick=()=>show('R');
+async function getJSON(p){const r=await fetch(p+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function loadData(){
+ const [o,i,r]=await Promise.allSettled([getJSON('data/odds.json'),getJSON('data/injuries.json'),getJSON('data/results.json')]);
+ lastLoad=now();
+ if(o.status==='fulfilled'){ODDS=o.value;ODDS.games=ODDS.games||[];
+  dataMsg=ODDS.updated?'Odds updated '+kick(ODDS.updated)+' ('+ago(ODDS.updated)+')'+(now()-Date.parse(ODDS.updated)>36*HOUR?' · <span class="warn">these may be out of date</span>':'')
+   :'<span class="warn">No odds have been fetched yet.</span> You can type odds in with the edit links.'}
+ else dataMsg='<span class="warn">Couldn\'t load the latest odds.</span> Check your connection, or type odds in with the edit links.';
+ if(i.status==='fulfilled'){INJ=i.value;INJIDX={};for(const [t,l] of Object.entries(INJ.teams||{}))INJIDX[canon(t)]=l}
+ if(r.status==='fulfilled'){RES=r.value;for(const x of RES.results||[]){x.hc=canon(x.home);x.ac=canon(x.away)}}
+ process();render();if(!$('viewR').hidden)renderTracker()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&now()-lastLoad>10*6e4)loadData()});
+$('fx').value=state.fx;process();render();loadData();
+</script></body></html>

@@ -1,0 +1,59 @@
+# Fetches the latest odds on a timetable, saves them in data/, and publishes the site.
+# Times are UTC. Each run spends at most 2 credits per competition that has games
+# in the next 8 days (about 150-250 credits a month in total; the script stops at 330).
+name: Update odds and publish
+
+on:
+  schedule:
+    - cron: "17 6 * * *"        # every morning
+    - cron: "47 16 * * *"       # every late afternoon
+    - cron: "47 10 * * 5,6,0"   # extra late-morning check Fri, Sat, Sun
+  workflow_dispatch: {}         # "Run workflow" button for a manual refresh
+  push:
+    branches: [main]            # republish when the page itself changes
+
+permissions:
+  contents: write   # save the new data files
+  pages: write      # publish to GitHub Pages
+  id-token: write
+
+concurrency:
+  group: update-and-publish
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch odds, injury news and results
+        run: python3 scripts/update_data.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      - name: Save data if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || { git commit -m "Update odds, injuries and results" && git push; }
+
+  publish:
+    needs: fetch
+    if: always() && needs.fetch.result != 'failure' && needs.fetch.result != 'cancelled'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main           # pick up the data the fetch job has just saved
+      - name: Gather the site files
+        run: mkdir _site && cp index.html _site/ && cp -r data _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
