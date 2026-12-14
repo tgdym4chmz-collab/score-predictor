@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Fetch odds, injury news and results
+      - name: Fetch odds and injury news
         run: python3 scripts/update_data.py
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
@@ -36,7 +36,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || { git commit -m "Update odds, injuries and results" && git push; }
+          git diff --cached --quiet || { git commit -m "Update odds and injury news" && git push; }
 
   publish:
     needs: fetch

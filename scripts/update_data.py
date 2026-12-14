@@ -5,8 +5,6 @@ Runs inside a GitHub Action on a timetable. Uses only Python's standard library.
 
   data/odds.json      Premier League and FA Cup odds from The Odds API (median of UK bookmakers)
   data/injuries.json  Injury, doubt and suspension flags from the public Fantasy Premier League feed
-  data/results.json   Final scores: Premier League from Fantasy Premier League (free),
-                      FA Cup from The Odds API (only on days just after FA Cup games)
 
 The Odds API key comes from the ODDS_API_KEY secret and is never written anywhere.
 
@@ -14,8 +12,6 @@ Credit rules (The Odds API charges per request):
   * The "events" list is free, so we check it first and only ask for odds when a
     competition has games in the next few days.
   * An odds request for one competition costs 2 credits (2 markets x 1 region).
-  * An FA Cup scores request costs 2 credits, and is only made when an FA Cup game we
-    have odds for finished in the last 3 days and we don't have its score yet.
   * Nothing more is spent once this month's usage reaches CREDIT_LIMIT.
 
 Each part runs on its own: if one source is down, the others still update.
@@ -36,8 +32,8 @@ DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 
 SPORTS = {"soccer_epl": "Premier League", "soccer_fa_cup": "FA Cup"}
 DAYS_AHEAD = 8        # how far ahead we look for games
-KEEP_DAYS = 4         # keep odds of games that have kicked off this long (needed for results matching)
-COST = 2              # credits per odds or scores request
+KEEP_DAYS = 1         # keep odds of games that kicked off in the last day
+COST = 2              # credits per odds request
 CREDIT_LIMIT = 360    # stop well below 400
 MAX_PLAYERS = 6       # injury flags shown per team
 MIN_MINUTES = 270     # only flag players who have actually been playing this season
@@ -47,10 +43,6 @@ NOW = datetime.now(timezone.utc)
 
 def iso(dt):
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def parse_time(s):
-    return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
 def fetch(url, params=None):
@@ -185,42 +177,12 @@ def update_odds(old, credits, notes):
     }
 
 
-def update_fa_cup_scores(odds_games, results, credits, notes):
-    """Fetch FA Cup scores, but only when there is a recent FA Cup game we have no score for."""
-    have = {r["id"] for r in results}
-    waiting = [g for g in odds_games if g["comp"] == "FA Cup" and g["id"] not in have
-               and NOW - timedelta(days=3) <= parse_time(g["kickoff"]) <= NOW - timedelta(hours=2)]
-    if not waiting:
-        return
-    if not credits.can_spend():
-        notes.append("FA Cup results: not checked, to stay under the monthly credit limit")
-        return
-    try:
-        data = odds_get("/v4/sports/soccer_fa_cup/scores", credits, COST, daysFrom=3, dateFormat="iso")
-    except Exception as e:
-        notes.append(f"FA Cup results: request failed ({getattr(e, 'code', type(e).__name__)})")
-        return
-    added = 0
-    for ev in data:
-        if not ev.get("completed") or not ev.get("scores") or ev["id"] in have:
-            continue
-        s = {x.get("name"): x.get("score") for x in ev["scores"]}
-        try:
-            hs, as_ = int(s[ev["home_team"]]), int(s[ev["away_team"]])
-        except (KeyError, TypeError, ValueError):
-            continue
-        results.append({"id": ev["id"], "comp": "FA Cup", "kickoff": ev["commence_time"],
-                        "home": ev["home_team"], "away": ev["away_team"], "hs": hs, "as": as_})
-        added += 1
-    print(f"FA Cup results: {added} added; credits used this month: {credits.used}")
-
-
 # ---------------------------------------------------------------- Fantasy Premier League
 STATUS = {"d": "doubtful", "i": "injured", "s": "suspended"}
 
 
-def update_fpl(results, notes):
-    """Returns the injuries file contents (or None if FPL could not be reached). Adds PL results."""
+def update_fpl(notes):
+    """Returns the injuries file contents, or None if FPL could not be reached."""
     try:
         boot, _ = fetch(f"{FPL_API}/api/bootstrap-static/")
     except Exception as e:
@@ -246,29 +208,7 @@ def update_fpl(results, notes):
         flagged[name] = players[:MAX_PLAYERS]
     flagged.pop(None, None)
 
-    try:
-        fixtures, _ = fetch(f"{FPL_API}/api/fixtures/")
-    except Exception as e:
-        notes.append(f"Premier League results: could not be reached ({getattr(e, 'code', type(e).__name__)})")
-        fixtures = []
-    have = {r["id"] for r in results}
-    added = 0
-    for f in fixtures:
-        done = f.get("finished") or f.get("finished_provisional")
-        if not done or f.get("team_h_score") is None or not f.get("kickoff_time"):
-            continue
-        rid = f"fpl-{f['id']}"
-        row = {"id": rid, "comp": "Premier League", "kickoff": f["kickoff_time"],
-               "home": teams.get(f["team_h"], "?"), "away": teams.get(f["team_a"], "?"),
-               "hs": f["team_h_score"], "as": f["team_a_score"]}
-        if rid in have:  # scores can be corrected after the final whistle
-            for r in results:
-                if r["id"] == rid:
-                    r.update(row)
-        else:
-            results.append(row)
-            added += 1
-    print(f"Fantasy Premier League: {sum(map(len, flagged.values()))} flags, {added} new results")
+    print(f"Fantasy Premier League: {sum(map(len, flagged.values()))} injury flags")
     return {"updated": iso(NOW), "teams": flagged}
 
 
@@ -276,28 +216,21 @@ def update_fpl(results, notes):
 def main():
     notes = []
     odds_old = read("odds.json", {})
-    results_file = read("results.json", {})
-    results = results_file.get("results", [])
     credits = Credits(odds_old.get("credits", {}))
 
     if KEY:
         odds = update_odds(odds_old, credits, notes)
-        update_fa_cup_scores(odds["games"], results, credits, notes)
     else:
         notes.append("ODDS_API_KEY is not set: add it under Settings > Secrets and variables > Actions")
         odds = {"updated": odds_old.get("updated"), "games": odds_old.get("games", [])}
 
-    injuries = update_fpl(results, notes)
+    injuries = update_fpl(notes)
     if injuries is not None:
         write("injuries.json", injuries)
 
     odds["credits"] = credits.as_dict()
     odds["notes"] = notes
     write("odds.json", {k: odds[k] for k in ("updated", "credits", "notes", "games")})
-
-    oldest = iso(NOW - timedelta(days=330))
-    results = sorted((r for r in results if r["kickoff"] >= oldest), key=lambda r: (r["kickoff"], r["home"]))
-    write("results.json", {"updated": iso(NOW), "results": results})
 
     for n in notes:
         print("Note:", n)

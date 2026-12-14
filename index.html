@@ -29,24 +29,9 @@ small{color:var(--mute)}.badge{color:var(--acc);font-weight:700;white-space:nowr
 .edit{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
 details.flags{font-size:.85rem;margin:6px 0;color:var(--mute)}details.flags summary{cursor:pointer;color:var(--warn)}
 details.flags ul{margin:4px 0 6px;padding-left:20px}
-.tabs{display:flex;gap:8px;margin:10px 0 12px}
-.tab{flex:1;margin:0;background:transparent;color:var(--acc);border:1px solid var(--line)}
-.tab[aria-selected=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
-table{width:100%;border-collapse:collapse;font-size:.85rem}
-th,td{padding:6px 3px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--mute);font-weight:600}
-td input{width:4.2em;padding:4px 5px;font-size:16px}
-.pts{display:inline-block;margin-left:4px;font-weight:700;color:var(--acc)}
-.tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
-.big{font-size:2rem;font-weight:700;color:var(--ink)}
 </style></head><body><main>
 <h1>Score Predictor</h1>
 <p>3 points for the exact score, 1 for the right result, one game doubled.</p>
-<div class="tabs" role="tablist">
- <button class="tab" role="tab" id="tabP" aria-selected="true">Predict</button>
- <button class="tab" role="tab" id="tabR" aria-selected="false">Results</button>
-</div>
-
 <div id="viewP">
  <p id="status" class="line" role="status"></p>
  <section class="card"><h2>1. Paste the fixtures</h2>
@@ -63,29 +48,18 @@ td input{width:4.2em;padding:4px 5px;font-size:16px}
  <p class="line"><button class="lnk" id="forget">Forget the team names I've confirmed</button></p>
 </div>
 
-<div id="viewR" hidden>
- <section class="card"><h2>Season total</h2><div id="totals"></div></section>
- <div id="weeks"></div>
- <section class="card"><h2>Backup</h2>
-  <p>Your picks are kept only in this browser. Save a backup now and then, and use it to move to a new phone or browser.</p>
-  <button id="export">Export backup</button> <button class="alt" id="importBtn">Import backup</button>
-  <input type="file" id="importFile" accept=".json,application/json" hidden>
-  <div id="bmsg" class="line" role="status"></div>
- </section>
-</div>
 </main>
 <script>
 'use strict';
 /* ------------------------------------------------------------------ storage */
-const STORE='sp-state-v1',PICKS='sp-picks-v1',MANUAL='sp-results-v1';
+const STORE='sp-state-v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let state=Object.assign({fx:'',edits:{},mine:{},remember:{},choose:{}},load(STORE,{}));
-let picks=load(PICKS,{}),manual=load(MANUAL,{});
 const saveState=()=>keep(STORE,state);
-let ODDS={updated:null,games:[]},INJ={teams:{}},RES={results:[]},INJIDX={};
+let ODDS={updated:null,games:[]},INJ={teams:{}},INJIDX={};
 let dataMsg='Loading the latest odds…',lastLoad=0,fixtures=[],G=[];
 const openEd=new Set();
 
@@ -303,9 +277,12 @@ function solve(target,over){let best={l:1e9};
  const c={h:best.h,a:best.a};
  for(let h=c.h-.1;h<=c.h+.1;h+=.01)for(let a=c.a-.1;a<=c.a+.1;a+=.01)if(h>0&&a>0)test(h,a);
  best.picks=best.g.map(s=>({...s,ev:best.r[res(s)]+2*s.p})).sort((x,y)=>y.ev-x.ev).slice(0,3);return best}
+// UK-style prices: the bookmakers' usual fractions, picked as the nearest to the actual price.
+const LADDER='1/10 1/9 1/8 1/7 1/6 1/5 2/9 1/4 2/7 3/10 1/3 4/11 2/5 4/9 1/2 8/15 4/7 8/13 4/6 8/11 4/5 5/6 10/11 evs 11/10 6/5 5/4 11/8 6/4 13/8 7/4 15/8 2/1 9/4 5/2 11/4 3/1 10/3 7/2 4/1 9/2 5/1 11/2 6/1 13/2 7/1 15/2 8/1 17/2 9/1 10/1 11/1 12/1 14/1 16/1 18/1 20/1 22/1 25/1 28/1 33/1 40/1 50/1 66/1 80/1 100/1'
+ .split(' ').map(f=>[f,1/odds(f)]);
+const frac=dec=>LADDER.reduce((b,x)=>Math.abs(x[1]-1/dec)<Math.abs(b[1]-1/dec)?x:b)[0];
 const solved=new Map();
-function calc(v){
- const p=['oh','od','oa','ov','un'].map(k=>odds(v[k]));
+function calc(p){ // p: home, draw, away, over 2.5, under 2.5 as decimal prices (null if missing)
  if(p.some(Number.isNaN))return {err:'Check the odds: use 2.50, 6/4 or evs.'};
  const [h,d,a,ov,un]=p;if(!h||!d||!a)return {};
  const inv=[1/h,1/d,1/a],t=inv[0]+inv[1]+inv[2];
@@ -318,11 +295,13 @@ function calc(v){
 
 /* ------------------------------------------------------------------ working out each game */
 const FIELDS=['oh','od','oa','ov','un'];
-function oddsVals(f){const e=state.edits[f.key]||{},g=f.g,b={};
+// Shows fractions, but the maths uses the exact price unless you typed one in.
+function oddsVals(f){const e=state.edits[f.key]||{},g=f.g,b={},v={},num=[];
  if(g){b.oh=g[f.swap?'a':'h'];b.od=g.d;b.oa=g[f.swap?'h':'a'];b.ov=g.over;b.un=g.under}
- const v={};for(const k of FIELDS)v[k]=k in e?e[k]:(b[k]!=null?b[k].toFixed(2):'');return v}
-function compute(f){f.v=oddsVals(f);f.edited=Object.keys(state.edits[f.key]||{}).length>0;
- const c=calc(f.v);f.out=c.out||null;f.err=c.err||''}
+ for(const k of FIELDS){if(k in e){v[k]=e[k];num.push(odds(e[k]))}else if(b[k]!=null){v[k]=frac(b[k]);num.push(b[k])}else{v[k]='';num.push(null)}}
+ return {v,num}}
+function compute(f){const o=oddsVals(f);f.v=o.v;f.edited=Object.keys(state.edits[f.key]||{}).length>0;
+ const c=calc(o.num);f.out=c.out||null;f.err=c.err||''}
 function process(){
  G=(ODDS.games||[]).map(g=>({...g,hc:canon(g.home),ac:canon(g.away)}));
  fixtures=parse(state.fx).map(f=>{Object.assign(f,resolve(f));compute(f);return f});
@@ -337,7 +316,6 @@ function evOf(f,sc){if(!f.out||!sc)return -1;const [h,a]=sc.split('-').map(Numbe
 const bestIdx=fn=>fixtures.reduce((b,f,i)=>{const v=fn(f);return v>=0&&(b<0||v>fn(fixtures[b]))?i:b},-1);
 // Fix: the double now goes on the game where the score you are actually sending is worth most.
 const myDouble=()=>bestIdx(f=>evOf(f,pick(f)));
-const appDouble=()=>bestIdx(f=>f.out?f.out.picks[0].ev:-1);
 function sides(f){if(f.g)return f.swap?[f.g.ac,f.g.hc]:[f.g.hc,f.g.ac];
  const one=t=>{const c=cands(t,false);return c.length===1?c[0]:''};return [one(f.home),one(f.away)]}
 
@@ -348,11 +326,6 @@ const fmtDay=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'short',day:'n
 const kick=iso=>fmtKick.format(new Date(iso)).replace(',','');
 function ago(iso){const m=Math.round((now()-Date.parse(iso))/6e4);
  return m<2?'just now':m<60?m+' minutes ago':m<120?'1 hour ago':m<2880?Math.round(m/60)+' hours ago':Math.round(m/1440)+' days ago'}
-function weekOf(iso){const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(iso?new Date(iso):new Date());
- const d=new Date(p+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
-const weekLabel=w=>fmtDay.format(new Date(w+'T12:00:00Z'));
-function season(w){const y=+w.slice(0,4),m=+w.slice(5,7),s=m>=7?y:y-1;return s+'/'+String(s+1).slice(2)}
-
 /* ------------------------------------------------------------------ drawing the Predict view */
 function status(){
  $('status').innerHTML=dataMsg+((ODDS.notes||[]).length?'<br><span class="warn">'+ODDS.notes.map(esc).join('<br>')+'</span>':'');
@@ -425,78 +398,22 @@ $('games').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   saveState();process();render();return}
  if(b.classList.contains('sc')){state.mine[f.key]=b.dataset.v;const inp=document.querySelector('input[data-i="'+i+'"][data-k="mine"]');if(inp)inp.value=b.dataset.v;
   result(i);summary();saveState()}});
-function savePicks(){
- const kicks=fixtures.filter(f=>f.g).map(f=>f.g.kickoff).sort(),w=weekOf(kicks[0]);
- picks[w]={saved:new Date().toISOString(),dbl:myDouble(),appDbl:appDouble(),games:fixtures.map(f=>({
-  home:f.home,away:f.away,id:f.g?f.g.id:null,comp:f.g?f.g.comp:null,kickoff:f.g?f.g.kickoff:null,
-  rh:f.g?f.g.hc:null,ra:f.g?f.g.ac:null,swap:!!f.swap,app:appPick(f),mine:pick(f)}))};
- keep(PICKS,picks);return weekLabel(w)}
-$('copy').onclick=()=>{const w=savePicks(),say=t=>$('copied').textContent=t;
- const text=$('reply').value,ok=()=>say('Copied. Saved as your picks for the week of '+w+'.');
- const fallback=()=>{$('reply').select();say('Select the text above and copy it. Saved as your picks for the week of '+w+'.')};
+$('copy').onclick=()=>{const say=t=>$('copied').textContent=t;
+ const text=$('reply').value,ok=()=>say('Copied.');
+ const fallback=()=>{$('reply').select();say('Select the text above and copy it.')};
  navigator.clipboard?navigator.clipboard.writeText(text).then(ok,fallback):fallback()};
 
-/* ------------------------------------------------------------------ Results view */
-const pts=(p,sc)=>{if(!p||!sc)return null;const [a,b]=p.split('-').map(Number),[x,y]=sc.split('-').map(Number);
- return a===x&&b===y?3:Math.sign(a-b)===Math.sign(x-y)?1:0};
-function autoResult(g){if(!g.rh)return '';
- const r=(RES.results||[]).find(r=>r.id===g.id)||(RES.results||[]).find(r=>r.hc===g.rh&&r.ac===g.ra&&(!g.kickoff||Math.abs(Date.parse(r.kickoff)-Date.parse(g.kickoff))<2*DAY));
- return r?(g.swap?r.as+'-'+r.hs:r.hs+'-'+r.as):''}
-function resultOf(w,n,g){const m=normScore(manual[w+'|'+n]);if(m)return {sc:m,auto:false};const a=autoResult(g);return {sc:a,auto:!!a}}
-function renderTracker(){
- const weeks=Object.keys(picks).sort().reverse(),S={};let html='';
- for(const w of weeks){const P=picks[w];let ta=0,tm=0,wait=0;
-  const rows=P.games.map((g,n)=>{const r=resultOf(w,n,g),dA=P.appDbl===n?2:1,dM=P.dbl===n?2:1,pa=pts(g.app,r.sc),pm=pts(g.mine,r.sc);
-   if(r.sc){ta+=(pa||0)*dA;tm+=(pm||0)*dM}else wait++;
-   const tag=(p,d)=>p==null?'':'<span class="pts">+'+p*d+'</span>';
-   return '<tr><td>'+esc(g.home)+' v '+esc(g.away)+'</td>'+
-    '<td><input data-w="'+w+'" data-n="'+n+'" data-f="res" value="'+esc(r.sc)+'" placeholder="–" aria-label="Actual score">'+(r.auto?'<br><small>auto</small>':'')+'</td>'+
-    '<td>'+esc(g.app||'–')+(dA>1?' <span class="badge">★</span>':'')+tag(pa,dA)+'</td>'+
-    '<td><input data-w="'+w+'" data-n="'+n+'" data-f="mine" value="'+esc(g.mine)+'" aria-label="Your pick">'+(dM>1?' <span class="badge">★</span>':'')+tag(pm,dM)+'</td></tr>'}).join('');
-  const s=S[season(w)]||(S[season(w)]={app:0,mine:0,weeks:0});s.app+=ta;s.mine+=tm;s.weeks++;
-  html+='<section class="card"><h2>Week of '+weekLabel(w)+'</h2><p>App <b>'+ta+'</b> pts · You <b>'+tm+'</b> pts'+(wait?' · '+wait+' game'+(wait>1?'s':'')+' waiting for a score':'')+'</p>'+
-   '<table><thead><tr><th>Game</th><th>Score</th><th>App</th><th>You</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-   '<p class="line">★ = double. Scores marked "auto" were filled in for you; type over any score to correct it.</p>'+
-   '<button class="lnk del" data-w="'+w+'">Delete this week</button></section>'}
- $('weeks').innerHTML=html||'<section class="card"><p>Nothing here yet. Your picks are saved each time you press <b>Copy reply</b>.</p></section>';
- const cur=season(weekOf()),c=S[cur]||{app:0,mine:0,weeks:0},others=Object.keys(S).filter(k=>k!==cur).sort().reverse();
- $('totals').innerHTML='<p>'+cur+' season · '+c.weeks+' week'+(c.weeks===1?'':'s')+'</p><div class="tot"><div><div class="big">'+c.app+'</div><small>App</small></div><div><div class="big">'+c.mine+'</div><small>You</small></div></div>'+
-  (others.length?'<p class="line">'+others.map(k=>k+': App '+S[k].app+' · You '+S[k].mine).join('<br>')+'</p>':'')}
-$('weeks').addEventListener('change',e=>{const d=e.target.dataset;if(!d.f)return;const v=e.target.value.trim();
- if(d.f==='res'){if(v)manual[d.w+'|'+d.n]=v;else delete manual[d.w+'|'+d.n];keep(MANUAL,manual)}
- else{picks[d.w].games[+d.n].mine=normScore(v)||v;keep(PICKS,picks)}
- renderTracker()});
-$('weeks').addEventListener('click',e=>{const b=e.target.closest('button.del');if(!b)return;const w=b.dataset.w;
- if(!confirm('Delete the week of '+weekLabel(w)+'? This cannot be undone unless you have a backup.'))return;
- delete picks[w];for(const k of Object.keys(manual))if(k.startsWith(w+'|'))delete manual[k];keep(PICKS,picks);keep(MANUAL,manual);renderTracker()});
-$('export').onclick=()=>{const data={app:'score-predictor',version:1,exported:new Date().toISOString(),picks,manual,remember:state.remember};
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
- a.download='score-predictor-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();
- setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);$('bmsg').textContent='Backup saved to your downloads.'};
-$('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
- try{const b=JSON.parse(await file.text());if(b.app!=='score-predictor'||typeof b.picks!=='object')throw 0;
-  const n=Object.keys(b.picks).length;
-  if(!confirm('Import '+n+' week'+(n===1?'':'s')+' from this backup? Weeks already here with the same date will be replaced by the backup\'s version; other weeks are kept.'))return;
-  Object.assign(picks,b.picks);Object.assign(manual,b.manual||{});Object.assign(state.remember,b.remember||{});
-  keep(PICKS,picks);keep(MANUAL,manual);saveState();renderTracker();$('bmsg').textContent='Imported '+n+' week'+(n===1?'':'s')+'.'}
- catch(err){$('bmsg').textContent='That file doesn\'t look like a Score Predictor backup.'}};
-
-/* ------------------------------------------------------------------ tabs and data loading */
-function show(which){const r=which==='R';$('viewP').hidden=r;$('viewR').hidden=!r;
- $('tabP').setAttribute('aria-selected',!r);$('tabR').setAttribute('aria-selected',r);if(r)renderTracker()}
-$('tabP').onclick=()=>show('P');$('tabR').onclick=()=>show('R');
+/* ------------------------------------------------------------------ data loading */
 async function getJSON(p){const r=await fetch(p+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 async function loadData(){
- const [o,i,r]=await Promise.allSettled([getJSON('data/odds.json'),getJSON('data/injuries.json'),getJSON('data/results.json')]);
+ const [o,i]=await Promise.allSettled([getJSON('data/odds.json'),getJSON('data/injuries.json')]);
  lastLoad=now();
  if(o.status==='fulfilled'){ODDS=o.value;ODDS.games=ODDS.games||[];
   dataMsg=ODDS.updated?'Odds updated '+kick(ODDS.updated)+' ('+ago(ODDS.updated)+')'+(now()-Date.parse(ODDS.updated)>36*HOUR?' · <span class="warn">these may be out of date</span>':'')
    :'<span class="warn">No odds have been fetched yet.</span> You can type odds in with the edit links.'}
  else dataMsg='<span class="warn">Couldn\'t load the latest odds.</span> Check your connection, or type odds in with the edit links.';
  if(i.status==='fulfilled'){INJ=i.value;INJIDX={};for(const [t,l] of Object.entries(INJ.teams||{}))INJIDX[canon(t)]=l}
- if(r.status==='fulfilled'){RES=r.value;for(const x of RES.results||[]){x.hc=canon(x.home);x.ac=canon(x.away)}}
- process();render();if(!$('viewR').hidden)renderTracker()}
+ process();render()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&now()-lastLoad>10*6e4)loadData()});
 $('fx').value=state.fx;process();render();loadData();
 </script></body></html>
