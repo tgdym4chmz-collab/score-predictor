@@ -1,6 +1,12 @@
 {
  "updated": null,
- "credits": {},
- "notes": [],
+ "credits": {
+  "month": "2026-12",
+  "used": 0,
+  "limit": 360
+ },
+ "notes": [
+  "ODDS_API_KEY is not set: add it under Settings > Secrets and variables > Actions"
+ ],
  "games": []
 }

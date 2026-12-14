@@ -1,4 +1,288 @@
 {
- "updated": null,
- "teams": {}
+ "updated": "2026-12-14T08:37:59Z",
+ "teams": {
+  "Arsenal": [
+   {
+    "p": "Saka",
+    "s": "injured",
+    "c": 0,
+    "n": "Thigh injury - Expected back 27 Dec"
+   }
+  ],
+  "Aston Villa": [
+   {
+    "p": "Lindelöf",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Hamstring injury - 75% chance of playing"
+   },
+   {
+    "p": "Goretzka",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
+   }
+  ],
+  "Bournemouth": [],
+  "Brentford": [
+   {
+    "p": "Ajer",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Illness - 75% chance of playing"
+   },
+   {
+    "p": "Yarmoliuk",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Concussion - 75% chance of playing"
+   },
+   {
+    "p": "Hickey",
+    "s": "injured",
+    "c": 0,
+    "n": "Hamstring injury - Expected back 19 Dec"
+   },
+   {
+    "p": "Schuster",
+    "s": "injured",
+    "c": 0,
+    "n": "Knock - Unknown return date"
+   }
+  ],
+  "Brighton": [
+   {
+    "p": "Dunk",
+    "s": "injured",
+    "c": 0,
+    "n": "Hip injury - Unknown return date"
+   },
+   {
+    "p": "Yalcouyé",
+    "s": "injured",
+    "c": 0,
+    "n": "Knee injury - Unknown return date"
+   }
+  ],
+  "Chelsea": [
+   {
+    "p": "Caicedo",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Back injury - 75% chance of playing"
+   },
+   {
+    "p": "João Pedro",
+    "s": "injured",
+    "c": 0,
+    "n": "Thigh injury - Unknown return date"
+   },
+   {
+    "p": "Hato",
+    "s": "injured",
+    "c": 0,
+    "n": "Back injury - Unknown return date"
+   },
+   {
+    "p": "James",
+    "s": "injured",
+    "c": 0,
+    "n": "Knee injury - Unknown return date"
+   }
+  ],
+  "Coventry City": [
+   {
+    "p": "Awoniyi",
+    "s": "injured",
+    "c": 0,
+    "n": "Ankle injury - Unknown return date"
+   }
+  ],
+  "Crystal Palace": [
+   {
+    "p": "Mitchell",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Knee injury - 75% chance of playing"
+   },
+   {
+    "p": "Mingueza",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
+   }
+  ],
+  "Everton": [],
+  "Fulham": [
+   {
+    "p": "King",
+    "s": "injured",
+    "c": 0,
+    "n": "Ankle injury - Expected back 16 Jan"
+   },
+   {
+    "p": "Bobb",
+    "s": "injured",
+    "c": 0,
+    "n": "Groin injury - Expected back 16 Jan"
+   },
+   {
+    "p": "Sessegnon",
+    "s": "injured",
+    "c": 0,
+    "n": "Thigh injury - Unknown return date"
+   }
+  ],
+  "Hull City": [
+   {
+    "p": "Stroud",
+    "s": "injured",
+    "c": 0,
+    "n": "Calf injury - Unknown return date"
+   },
+   {
+    "p": "Iroegbunam",
+    "s": "injured",
+    "c": 0,
+    "n": "Hamstring injury - Unknown return date"
+   }
+  ],
+  "Ipswich Town": [
+   {
+    "p": "Palacios",
+    "s": "injured",
+    "c": 0,
+    "n": "Hamstring injury - Unknown return date"
+   }
+  ],
+  "Leeds": [
+   {
+    "p": "Okafor",
+    "s": "injured",
+    "c": 0,
+    "n": "Thigh injury - Expected back 1 Jan"
+   },
+   {
+    "p": "Aaronson",
+    "s": "injured",
+    "c": 0,
+    "n": "Foot injury - Unknown return date"
+   }
+  ],
+  "Liverpool": [
+   {
+    "p": "Virgil",
+    "s": "doubtful",
+    "c": 50,
+    "n": "Knee injury - 50% chance of playing"
+   },
+   {
+    "p": "Gravenberch",
+    "s": "injured",
+    "c": 0,
+    "n": "Foot injury - Unknown return date"
+   }
+  ],
+  "Man City": [],
+  "Man Utd": [
+   {
+    "p": "Cunha",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
+   },
+   {
+    "p": "Martinez",
+    "s": "doubtful",
+    "c": 25,
+    "n": "Unspecified injury - 25% chance of playing"
+   },
+   {
+    "p": "Yoro",
+    "s": "injured",
+    "c": 0,
+    "n": "Hamstring injury - Unknown return date"
+   }
+  ],
+  "Newcastle": [
+   {
+    "p": "Willock",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Illness - 75% chance of playing"
+   },
+   {
+    "p": "Elanga",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Illness - 75% chance of playing"
+   }
+  ],
+  "Nott'm Forest": [
+   {
+    "p": "Murillo",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 27 Dec"
+   },
+   {
+    "p": "McAtee",
+    "s": "injured",
+    "c": 0,
+    "n": "Hamstring injury - Expected back 2 Jan"
+   },
+   {
+    "p": "Igor Jesus",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Illness - 75% chance of playing"
+   }
+  ],
+  "Spurs": [
+   {
+    "p": "Sávio",
+    "s": "injured",
+    "c": 0,
+    "n": "Hamstring injury - Unknown return date"
+   }
+  ],
+  "Sunderland": [
+   {
+    "p": "Sadiki",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Calf injury - 75% chance of playing"
+   },
+   {
+    "p": "E.Le Fée",
+    "s": "injured",
+    "c": 0,
+    "n": "Knee injury - Unknown return date"
+   },
+   {
+    "p": "Xhaka",
+    "s": "injured",
+    "c": 0,
+    "n": "Calf injury - Unknown return date"
+   },
+   {
+    "p": "Isidor",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Hamstring injury - 75% chance of playing"
+   },
+   {
+    "p": "Talbi",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Hamstring injury - 75% chance of playing"
+   },
+   {
+    "p": "Ballard",
+    "s": "injured",
+    "c": 0,
+    "n": "Hamstring injury - Unknown return date"
+   }
+  ]
+ }
 }
