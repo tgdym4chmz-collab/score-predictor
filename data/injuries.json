@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:03:00Z",
+ "updated": "2026-12-15T08:09:17Z",
  "teams": {
   "Arsenal": [
    {
@@ -135,6 +135,12 @@
   ],
   "Hull City": [
    {
+    "p": "McBurnie",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Thigh injury - 75% chance of playing"
+   },
+   {
     "p": "Stroud",
     "s": "injured",
     "c": 0,
@@ -239,6 +245,18 @@
    }
   ],
   "Spurs": [
+   {
+    "p": "Van Hecke",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Illness - 75% chance of playing"
+   },
+   {
+    "p": "Tonali",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
+   },
    {
     "p": "Sávio",
     "s": "injured",
