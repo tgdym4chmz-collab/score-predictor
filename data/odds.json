@@ -1,26 +1,12 @@
 {
- "updated": "2026-12-15T18:02:16Z",
+ "updated": "2026-12-16T07:09:48Z",
  "credits": {
   "month": "2026-12",
-  "used": 10,
+  "used": 12,
   "limit": 360
  },
  "notes": [],
  "games": [
-  {
-   "id": "3687b7421ae896a7d4f204ac3a424207",
-   "comp": "Premier League",
-   "kickoff": "2026-12-14T20:00:00Z",
-   "home": "Hull City",
-   "away": "Tottenham Hotspur",
-   "books": 21,
-   "h": 4.2,
-   "d": 3.5,
-   "a": 1.85,
-   "over": 1.95,
-   "under": 1.82,
-   "fetched": "2026-12-14T18:03:00Z"
-  },
   {
    "id": "fc73f0c76cc7c7d2a4c371486578dddd",
    "comp": "Premier League",
@@ -33,7 +19,7 @@
    "a": 3.6,
    "over": 1.6,
    "under": 2.3,
-   "fetched": "2026-12-15T18:02:16Z"
+   "fetched": "2026-12-16T07:09:48Z"
   },
   {
    "id": "f5e520d67f4c776f3b24ba967e835d4c",
@@ -47,7 +33,7 @@
    "a": 7.5,
    "over": null,
    "under": null,
-   "fetched": "2026-12-15T18:02:16Z"
+   "fetched": "2026-12-16T07:09:48Z"
   },
   {
    "id": "66284619d2539becc21eabc92bcfdc67",
@@ -56,12 +42,12 @@
    "home": "Leeds United",
    "away": "Fulham",
    "books": 21,
-   "h": 1.8,
+   "h": 1.78,
    "d": 3.6,
    "a": 4.33,
    "over": 1.945,
    "under": 1.815,
-   "fetched": "2026-12-15T18:02:16Z"
+   "fetched": "2026-12-16T07:09:48Z"
   },
   {
    "id": "071f9e0e91b0a046d4ea64ceb0634310",
@@ -75,7 +61,7 @@
    "a": 10.0,
    "over": null,
    "under": null,
-   "fetched": "2026-12-15T18:02:16Z"
+   "fetched": "2026-12-16T07:09:48Z"
   },
   {
    "id": "6a21bda9a4928a268d1cf1c325cc4c2e",
@@ -89,7 +75,7 @@
    "a": 3.75,
    "over": 1.67,
    "under": 2.2,
-   "fetched": "2026-12-15T18:02:16Z"
+   "fetched": "2026-12-16T07:09:48Z"
   },
   {
    "id": "e659a79df5633ddadf312a6330fbc67b",
@@ -103,7 +89,7 @@
    "a": 8.5,
    "over": null,
    "under": null,
-   "fetched": "2026-12-15T18:02:16Z"
+   "fetched": "2026-12-16T07:09:48Z"
   },
   {
    "id": "4f187b95a94aa710c1110225c05a7313",
@@ -117,7 +103,7 @@
    "a": 3.4,
    "over": 2.06,
    "under": 1.75,
-   "fetched": "2026-12-15T18:02:16Z"
+   "fetched": "2026-12-16T07:09:48Z"
   },
   {
    "id": "d77966ec6ba0c8de6c15541c939b1485",
@@ -126,12 +112,12 @@
    "home": "Sunderland",
    "away": "Crystal Palace",
    "books": 21,
-   "h": 2.25,
+   "h": 2.28,
    "d": 3.3,
    "a": 3.0,
    "over": 1.95,
    "under": 1.81,
-   "fetched": "2026-12-15T18:02:16Z"
+   "fetched": "2026-12-16T07:09:48Z"
   },
   {
    "id": "62a071dd8ec7c330800083b0cec9f74c",
@@ -145,7 +131,7 @@
    "a": 7.5,
    "over": null,
    "under": null,
-   "fetched": "2026-12-15T18:02:16Z"
+   "fetched": "2026-12-16T07:09:48Z"
   },
   {
    "id": "99bda48fd8bed04e7157ac15a1b50a9a",
@@ -154,12 +140,12 @@
    "home": "Chelsea",
    "away": "Aston Villa",
    "books": 20,
-   "h": 1.95,
+   "h": 1.96,
    "d": 3.75,
-   "a": 3.4,
+   "a": 3.35,
    "over": null,
    "under": null,
-   "fetched": "2026-12-15T18:02:16Z"
+   "fetched": "2026-12-16T07:09:48Z"
   }
  ]
 }
