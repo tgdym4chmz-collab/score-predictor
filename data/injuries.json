@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:17:57Z",
+ "updated": "2026-12-17T07:11:42Z",
  "teams": {
   "Arsenal": [
    {
@@ -104,12 +104,6 @@
     "s": "doubtful",
     "c": 75,
     "n": "Knee injury - 75% chance of playing"
-   },
-   {
-    "p": "Mingueza",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
    }
   ],
   "Everton": [],
@@ -286,20 +280,20 @@
    {
     "p": "Isidor",
     "s": "doubtful",
+    "c": 50,
+    "n": "Hamstring injury - 50% chance of playing"
+   },
+   {
+    "p": "Rigg",
+    "s": "doubtful",
     "c": 75,
-    "n": "Hamstring injury - 75% chance of playing"
+    "n": "Unspecified injury - 75% chance of playing"
    },
    {
     "p": "Talbi",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Hamstring injury - 75% chance of playing"
-   },
-   {
-    "p": "Ballard",
     "s": "injured",
     "c": 0,
-    "n": "Hamstring injury - Expected back 2 Jan"
+    "n": "Hamstring injury - Expected back 16 Jan"
    }
   ]
  }
