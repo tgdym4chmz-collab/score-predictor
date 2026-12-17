@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T07:11:42Z",
+ "updated": "2026-12-17T17:18:18Z",
  "teams": {
   "Arsenal": [
    {
@@ -66,16 +66,10 @@
   ],
   "Chelsea": [
    {
-    "p": "Caicedo",
+    "p": "João Pedro",
     "s": "doubtful",
     "c": 75,
-    "n": "Back injury - 75% chance of playing"
-   },
-   {
-    "p": "João Pedro",
-    "s": "injured",
-    "c": 0,
-    "n": "Thigh injury - Unknown return date"
+    "n": "Thigh injury - 75% chance of playing"
    },
    {
     "p": "Hato",
@@ -130,9 +124,9 @@
   "Hull City": [
    {
     "p": "McBurnie",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Thigh injury - 75% chance of playing"
+    "s": "injured",
+    "c": 0,
+    "n": "Thigh injury - Unknown return date"
    },
    {
     "p": "Stroud",
@@ -156,6 +150,24 @@
    }
   ],
   "Leeds": [
+   {
+    "p": "Calvert-Lewin",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Knock - 75% chance of playing"
+   },
+   {
+    "p": "Justin",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Knock - 75% chance of playing"
+   },
+   {
+    "p": "Gudmundsson",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Knock - 75% chance of playing"
+   },
    {
     "p": "Okafor",
     "s": "injured",
@@ -280,8 +292,8 @@
    {
     "p": "Isidor",
     "s": "doubtful",
-    "c": 50,
-    "n": "Hamstring injury - 50% chance of playing"
+    "c": 75,
+    "n": "Hamstring injury - 75% chance of playing"
    },
    {
     "p": "Rigg",
