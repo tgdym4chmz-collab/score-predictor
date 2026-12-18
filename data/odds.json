@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-18T07:14:07Z",
+ "updated": "2026-12-18T11:18:51Z",
  "credits": {
   "month": "2026-12",
-  "used": 20,
+  "used": 22,
   "limit": 360
  },
  "notes": [],
@@ -17,9 +17,9 @@
    "h": 1.95,
    "d": 3.75,
    "a": 3.5,
-   "over": 1.595,
+   "over": 1.6,
    "under": 2.29,
-   "fetched": "2026-12-18T07:14:07Z"
+   "fetched": "2026-12-18T11:18:51Z"
   },
   {
    "id": "f5e520d67f4c776f3b24ba967e835d4c",
@@ -33,7 +33,7 @@
    "a": 7.5,
    "over": null,
    "under": null,
-   "fetched": "2026-12-18T07:14:07Z"
+   "fetched": "2026-12-18T11:18:51Z"
   },
   {
    "id": "66284619d2539becc21eabc92bcfdc67",
@@ -47,7 +47,7 @@
    "a": 4.33,
    "over": 1.95,
    "under": 1.8,
-   "fetched": "2026-12-18T07:14:07Z"
+   "fetched": "2026-12-18T11:18:51Z"
   },
   {
    "id": "071f9e0e91b0a046d4ea64ceb0634310",
@@ -61,7 +61,7 @@
    "a": 10.0,
    "over": null,
    "under": null,
-   "fetched": "2026-12-18T07:14:07Z"
+   "fetched": "2026-12-18T11:18:51Z"
   },
   {
    "id": "6a21bda9a4928a268d1cf1c325cc4c2e",
@@ -70,12 +70,12 @@
    "home": "Liverpool",
    "away": "Tottenham Hotspur",
    "books": 21,
-   "h": 1.83,
+   "h": 1.84,
    "d": 3.8,
    "a": 3.9,
    "over": 1.625,
    "under": 2.225,
-   "fetched": "2026-12-18T07:14:07Z"
+   "fetched": "2026-12-18T11:18:51Z"
   },
   {
    "id": "e659a79df5633ddadf312a6330fbc67b",
@@ -89,7 +89,7 @@
    "a": 9.0,
    "over": null,
    "under": null,
-   "fetched": "2026-12-18T07:14:07Z"
+   "fetched": "2026-12-18T11:18:51Z"
   },
   {
    "id": "4f187b95a94aa710c1110225c05a7313",
@@ -98,12 +98,12 @@
    "home": "Nottingham Forest",
    "away": "Everton",
    "books": 21,
-   "h": 2.1,
+   "h": 2.14,
    "d": 3.3,
    "a": 3.4,
-   "over": 2.06,
-   "under": 1.75,
-   "fetched": "2026-12-18T07:14:07Z"
+   "over": 2.025,
+   "under": 1.755,
+   "fetched": "2026-12-18T11:18:51Z"
   },
   {
    "id": "d77966ec6ba0c8de6c15541c939b1485",
@@ -114,10 +114,10 @@
    "books": 21,
    "h": 2.3,
    "d": 3.3,
-   "a": 3.0,
-   "over": 1.95,
-   "under": 1.8,
-   "fetched": "2026-12-18T07:14:07Z"
+   "a": 3.1,
+   "over": 1.93,
+   "under": 1.815,
+   "fetched": "2026-12-18T11:18:51Z"
   },
   {
    "id": "62a071dd8ec7c330800083b0cec9f74c",
@@ -131,7 +131,7 @@
    "a": 7.0,
    "over": null,
    "under": null,
-   "fetched": "2026-12-18T07:14:07Z"
+   "fetched": "2026-12-18T11:18:51Z"
   },
   {
    "id": "99bda48fd8bed04e7157ac15a1b50a9a",
@@ -145,7 +145,7 @@
    "a": 3.4,
    "over": null,
    "under": null,
-   "fetched": "2026-12-18T07:14:07Z"
+   "fetched": "2026-12-18T11:18:51Z"
   }
  ]
 }

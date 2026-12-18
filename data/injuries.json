@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T07:14:07Z",
+ "updated": "2026-12-18T11:18:51Z",
  "teams": {
   "Arsenal": [
    {
@@ -285,9 +285,9 @@
    },
    {
     "p": "E.Le Fée",
-    "s": "injured",
-    "c": 0,
-    "n": "Knee injury - Unknown return date"
+    "s": "doubtful",
+    "c": 50,
+    "n": "Knee injury - 50% chance of playing"
    },
    {
     "p": "Xhaka",
