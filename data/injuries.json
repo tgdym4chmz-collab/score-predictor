@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:18:18Z",
+ "updated": "2026-12-18T07:14:07Z",
  "teams": {
   "Arsenal": [
    {
@@ -127,6 +127,12 @@
     "s": "injured",
     "c": 0,
     "n": "Thigh injury - Unknown return date"
+   },
+   {
+    "p": "Giles",
+    "s": "injured",
+    "c": 0,
+    "n": "Calf injury - Expected back 26 Dec"
    },
    {
     "p": "Stroud",
