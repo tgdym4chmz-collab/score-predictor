@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T11:18:51Z",
+ "updated": "2026-12-18T17:17:42Z",
  "teams": {
   "Arsenal": [
    {
@@ -12,31 +12,19 @@
   "Aston Villa": [
    {
     "p": "Lindelöf",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Hamstring injury - 75% chance of playing"
+    "s": "injured",
+    "c": 0,
+    "n": "Hamstring injury - Expected back 2 Jan"
    },
    {
     "p": "Goretzka",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
+    "s": "injured",
+    "c": 0,
+    "n": "Unspecified injury - Expected back 16 Jan"
    }
   ],
   "Bournemouth": [],
   "Brentford": [
-   {
-    "p": "Ajer",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Illness - 75% chance of playing"
-   },
-   {
-    "p": "Yarmoliuk",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Concussion - 75% chance of playing"
-   },
    {
     "p": "Hickey",
     "s": "injured",
@@ -56,6 +44,12 @@
     "s": "injured",
     "c": 0,
     "n": "Hip injury - Unknown return date"
+   },
+   {
+    "p": "Struijk",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
    },
    {
     "p": "Yalcouyé",
@@ -96,11 +90,24 @@
    {
     "p": "Mitchell",
     "s": "doubtful",
-    "c": 75,
-    "n": "Knee injury - 75% chance of playing"
+    "c": 25,
+    "n": "Knee injury - 25% chance of playing"
+   },
+   {
+    "p": "Timber",
+    "s": "injured",
+    "c": 0,
+    "n": "Ankle injury - Expected back 2 Jan"
    }
   ],
-  "Everton": [],
+  "Everton": [
+   {
+    "p": "Hackney",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Knock - 75% chance of playing"
+   }
+  ],
   "Fulham": [
    {
     "p": "King",
@@ -191,8 +198,8 @@
    {
     "p": "Virgil",
     "s": "doubtful",
-    "c": 50,
-    "n": "Knee injury - 50% chance of playing"
+    "c": 25,
+    "n": "Knee injury - 25% chance of playing"
    },
    {
     "p": "Gravenberch",
@@ -212,8 +219,8 @@
    {
     "p": "Martinez",
     "s": "doubtful",
-    "c": 25,
-    "n": "Unspecified injury - 25% chance of playing"
+    "c": 50,
+    "n": "Unspecified injury - 50% chance of playing"
    },
    {
     "p": "Yoro",
@@ -248,32 +255,20 @@
     "s": "injured",
     "c": 0,
     "n": "Hamstring injury - Expected back 2 Jan"
-   },
-   {
-    "p": "Igor Jesus",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Illness - 75% chance of playing"
    }
   ],
   "Spurs": [
-   {
-    "p": "Van Hecke",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Illness - 75% chance of playing"
-   },
-   {
-    "p": "Tonali",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
-   },
    {
     "p": "Sávio",
     "s": "injured",
     "c": 0,
     "n": "Hamstring injury - Unknown return date"
+   },
+   {
+    "p": "Williams-Barnett",
+    "s": "injured",
+    "c": 0,
+    "n": "Fatigue - Expected back 26 Dec"
    }
   ],
   "Sunderland": [
