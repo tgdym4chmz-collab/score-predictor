@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-19T06:58:40Z",
+ "updated": "2026-12-19T11:10:52Z",
  "credits": {
   "month": "2026-12",
-  "used": 26,
+  "used": 28,
   "limit": 360
  },
  "notes": [],
@@ -14,12 +14,12 @@
    "home": "Brentford",
    "away": "Newcastle United",
    "books": 21,
-   "h": 1.95,
-   "d": 3.75,
-   "a": 3.55,
-   "over": 1.6,
-   "under": 2.3,
-   "fetched": "2026-12-19T06:58:40Z"
+   "h": 2.0,
+   "d": 3.65,
+   "a": 3.45,
+   "over": 1.57,
+   "under": 2.35,
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "f5e520d67f4c776f3b24ba967e835d4c",
@@ -29,11 +29,11 @@
    "away": "Coventry City",
    "books": 21,
    "h": 1.4,
-   "d": 4.9,
+   "d": 5.0,
    "a": 7.0,
-   "over": null,
-   "under": null,
-   "fetched": "2026-12-19T06:58:40Z"
+   "over": 1.56,
+   "under": 2.38,
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "66284619d2539becc21eabc92bcfdc67",
@@ -44,10 +44,10 @@
    "books": 21,
    "h": 1.85,
    "d": 3.5,
-   "a": 4.2,
-   "over": 2.035,
-   "under": 1.755,
-   "fetched": "2026-12-19T06:58:40Z"
+   "a": 4.3,
+   "over": 2.02,
+   "under": 1.75,
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "071f9e0e91b0a046d4ea64ceb0634310",
@@ -56,12 +56,12 @@
    "home": "Manchester City",
    "away": "Hull City",
    "books": 21,
-   "h": 1.21,
+   "h": 1.2,
    "d": 7.0,
    "a": 11.0,
    "over": null,
    "under": null,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "6a21bda9a4928a268d1cf1c325cc4c2e",
@@ -70,12 +70,12 @@
    "home": "Liverpool",
    "away": "Tottenham Hotspur",
    "books": 21,
-   "h": 1.87,
+   "h": 1.91,
    "d": 3.9,
-   "a": 3.75,
-   "over": 1.54,
-   "under": 2.45,
-   "fetched": "2026-12-19T06:58:40Z"
+   "a": 3.6,
+   "over": null,
+   "under": null,
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "e659a79df5633ddadf312a6330fbc67b",
@@ -89,7 +89,7 @@
    "a": 8.5,
    "over": null,
    "under": null,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "4f187b95a94aa710c1110225c05a7313",
@@ -103,7 +103,7 @@
    "a": 3.5,
    "over": 2.07,
    "under": 1.77,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "d77966ec6ba0c8de6c15541c939b1485",
@@ -117,7 +117,7 @@
    "a": 3.0,
    "over": 1.975,
    "under": 1.8,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "62a071dd8ec7c330800083b0cec9f74c",
@@ -131,7 +131,7 @@
    "a": 7.0,
    "over": null,
    "under": null,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "99bda48fd8bed04e7157ac15a1b50a9a",
@@ -141,11 +141,11 @@
    "away": "Aston Villa",
    "books": 20,
    "h": 2.0,
-   "d": 3.725,
+   "d": 3.75,
    "a": 3.3,
-   "over": 1.54,
-   "under": 2.43,
-   "fetched": "2026-12-19T06:58:40Z"
+   "over": null,
+   "under": null,
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "9b2b8f1670af8c1e03edf1e9f5e2e2f7",
@@ -159,7 +159,7 @@
    "a": 3.0,
    "over": 1.83,
    "under": 1.85,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "7064340b123ba9c9621fc6e531258efa",
@@ -173,7 +173,7 @@
    "a": 4.2,
    "over": 2.025,
    "under": 1.72,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "e2a2fa09d2bd02cdc67c863c701b4d39",
@@ -187,7 +187,7 @@
    "a": 2.0,
    "over": 1.75,
    "under": 2.0,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "a9308d139486c3c9767c76add61aada4",
@@ -199,9 +199,9 @@
    "h": 3.9,
    "d": 3.9,
    "a": 1.75,
-   "over": 1.61,
+   "over": 1.605,
    "under": 2.205,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "0b8ecdf8f5e3a8d2aed9fb8c890c0f25",
@@ -215,7 +215,7 @@
    "a": 3.25,
    "over": 1.74,
    "under": 1.995,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "680ffa7384c1137e4ff2049506e55af2",
@@ -229,7 +229,7 @@
    "a": 1.57,
    "over": 1.585,
    "under": 2.25,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   },
   {
    "id": "ea74062cacb8d0c5b9267b578f2c63db",
@@ -243,7 +243,7 @@
    "a": 1.825,
    "over": null,
    "under": null,
-   "fetched": "2026-12-19T06:58:40Z"
+   "fetched": "2026-12-19T11:10:52Z"
   }
  ]
 }
