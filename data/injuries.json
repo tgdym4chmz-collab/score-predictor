@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T11:10:52Z",
+ "updated": "2026-12-19T17:12:54Z",
  "teams": {
   "Arsenal": [
    {
@@ -23,19 +23,32 @@
     "n": "Unspecified injury - Expected back 16 Jan"
    }
   ],
-  "Bournemouth": [],
+  "Bournemouth": [
+   {
+    "p": "Scott",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Head injury - 75% chance of playing"
+   }
+  ],
   "Brentford": [
+   {
+    "p": "Kelleher",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 30 Dec"
+   },
    {
     "p": "Hickey",
     "s": "injured",
     "c": 0,
-    "n": "Hamstring injury - Expected back 19 Dec"
+    "n": "Hamstring injury - Unknown return date"
    },
    {
     "p": "Schuster",
     "s": "injured",
     "c": 0,
-    "n": "Knock - Unknown return date"
+    "n": "Ankle injury - Unknown return date"
    }
   ],
   "Brighton": [
@@ -110,6 +123,18 @@
   ],
   "Fulham": [
    {
+    "p": "Charles",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 30 Dec"
+   },
+   {
+    "p": "Robinson",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 30 Dec"
+   },
+   {
     "p": "King",
     "s": "injured",
     "c": 0,
@@ -164,22 +189,10 @@
   ],
   "Leeds": [
    {
-    "p": "Calvert-Lewin",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Knock - 75% chance of playing"
-   },
-   {
-    "p": "Justin",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Knock - 75% chance of playing"
-   },
-   {
-    "p": "Gudmundsson",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Knock - 75% chance of playing"
+    "p": "Ampadu",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 29 Dec"
    },
    {
     "p": "Okafor",
@@ -231,16 +244,22 @@
   ],
   "Newcastle": [
    {
-    "p": "Willock",
+    "p": "Burn",
     "s": "doubtful",
     "c": 75,
-    "n": "Illness - 75% chance of playing"
+    "n": "Ankle injury - 75% chance of playing"
    },
    {
-    "p": "Elanga",
+    "p": "Wissa",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 30 Dec"
+   },
+   {
+    "p": "Botman",
     "s": "doubtful",
     "c": 75,
-    "n": "Illness - 75% chance of playing"
+    "n": "Back injury - 75% chance of playing"
    }
   ],
   "Nott'm Forest": [
