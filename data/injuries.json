@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:10:10Z",
+ "updated": "2026-12-20T17:34:10Z",
  "teams": {
   "Arsenal": [
    {
@@ -59,12 +59,6 @@
     "n": "Hip injury - Unknown return date"
    },
    {
-    "p": "Struijk",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
-   },
-   {
     "p": "Yalcouyé",
     "s": "injured",
     "c": 0,
@@ -111,14 +105,26 @@
     "s": "injured",
     "c": 0,
     "n": "Ankle injury - Expected back 2 Jan"
+   },
+   {
+    "p": "Mateta",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Thigh injury - 75% chance of playing"
+   },
+   {
+    "p": "Chilwell",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Leg injury - 75% chance of playing"
    }
   ],
   "Everton": [
    {
-    "p": "Hackney",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Knock - 75% chance of playing"
+    "p": "Garner",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 29 Dec"
    }
   ],
   "Fulham": [
@@ -181,6 +187,12 @@
   ],
   "Ipswich Town": [
    {
+    "p": "Davis",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
+   },
+   {
     "p": "Palacios",
     "s": "injured",
     "c": 0,
@@ -230,12 +242,6 @@
   "Man City": [],
   "Man Utd": [
    {
-    "p": "Cunha",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
-   },
-   {
     "p": "Martinez",
     "s": "doubtful",
     "c": 50,
@@ -276,12 +282,6 @@
   ],
   "Nott'm Forest": [
    {
-    "p": "Murillo",
-    "s": "suspended",
-    "c": 0,
-    "n": "Suspended until 27 Dec"
-   },
-   {
     "p": "McAtee",
     "s": "injured",
     "c": 0,
@@ -304,12 +304,6 @@
   ],
   "Sunderland": [
    {
-    "p": "Sadiki",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Calf injury - 75% chance of playing"
-   },
-   {
     "p": "E.Le Fée",
     "s": "doubtful",
     "c": 50,
@@ -320,6 +314,12 @@
     "s": "injured",
     "c": 0,
     "n": "Calf injury - Unknown return date"
+   },
+   {
+    "p": "Brobbey",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Hamstring injury - 75% chance of playing"
    },
    {
     "p": "Isidor",
