@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T17:12:54Z",
+ "updated": "2026-12-20T07:00:54Z",
  "teams": {
   "Arsenal": [
    {
@@ -215,6 +215,12 @@
     "n": "Knee injury - 25% chance of playing"
    },
    {
+    "p": "Araujo",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 30 Dec"
+   },
+   {
     "p": "Gravenberch",
     "s": "injured",
     "c": 0,
@@ -243,6 +249,12 @@
    }
   ],
   "Newcastle": [
+   {
+    "p": "Dedić",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Hamstring injury - 75% chance of playing"
+   },
    {
     "p": "Burn",
     "s": "doubtful",
