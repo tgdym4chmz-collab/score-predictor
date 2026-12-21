@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T17:34:10Z",
+ "updated": "2026-12-21T07:36:02Z",
  "teams": {
   "Arsenal": [
    {
@@ -99,6 +99,12 @@
     "s": "doubtful",
     "c": 25,
     "n": "Knee injury - 25% chance of playing"
+   },
+   {
+    "p": "Canvot",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Illness - 75% chance of playing"
    },
    {
     "p": "Timber",
