@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T17:23:03Z",
+ "updated": "2026-12-22T07:19:11Z",
  "teams": {
   "Arsenal": [
    {
@@ -15,6 +15,12 @@
     "s": "injured",
     "c": 0,
     "n": "Hamstring injury - Expected back 2 Jan"
+   },
+   {
+    "p": "Gomes",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 2 Jan"
    },
    {
     "p": "Goretzka",
@@ -67,10 +73,10 @@
   ],
   "Chelsea": [
    {
-    "p": "João Pedro",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Thigh injury - 75% chance of playing"
+    "p": "Colwill",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 30 Dec"
    },
    {
     "p": "Hato",
