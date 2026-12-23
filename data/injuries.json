@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-23T07:19:10Z",
+ "updated": "2026-12-23T17:28:06Z",
  "teams": {
   "Arsenal": [
    {
     "p": "Saka",
     "s": "injured",
     "c": 0,
-    "n": "Thigh injury - Expected back 27 Dec"
+    "n": "Thigh injury - Expected back 30 Dec"
    }
   ],
   "Aston Villa": [
@@ -29,14 +29,7 @@
     "n": "Unspecified injury - Expected back 16 Jan"
    }
   ],
-  "Bournemouth": [
-   {
-    "p": "Scott",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Head injury - 75% chance of playing"
-   }
-  ],
+  "Bournemouth": [],
   "Brentford": [
    {
     "p": "Kelleher",
@@ -92,6 +85,12 @@
    }
   ],
   "Coventry City": [
+   {
+    "p": "Rudoni",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Shoulder injury - 75% chance of playing"
+   },
    {
     "p": "Awoniyi",
     "s": "injured",
@@ -179,10 +178,16 @@
     "n": "Thigh injury - Unknown return date"
    },
    {
-    "p": "Giles",
+    "p": "Coyle",
     "s": "injured",
     "c": 0,
-    "n": "Calf injury - Expected back 26 Dec"
+    "n": "Concussion - Expected back 29 Dec"
+   },
+   {
+    "p": "Giles",
+    "s": "doubtful",
+    "c": 50,
+    "n": "Calf injury - 50% chance of playing"
    },
    {
     "p": "Stroud",
@@ -225,10 +230,22 @@
     "n": "Suspended until 29 Dec"
    },
    {
+    "p": "Gudmundsson",
+    "s": "doubtful",
+    "c": 50,
+    "n": "Groin injury - 50% chance of playing"
+   },
+   {
+    "p": "Stach",
+    "s": "doubtful",
+    "c": 50,
+    "n": "Knock - 50% chance of playing"
+   },
+   {
     "p": "Okafor",
-    "s": "injured",
-    "c": 0,
-    "n": "Thigh injury - Expected back 1 Jan"
+    "s": "doubtful",
+    "c": 50,
+    "n": "Thigh injury - 50% chance of playing"
    },
    {
     "p": "Aaronson",
@@ -282,8 +299,8 @@
    {
     "p": "Burn",
     "s": "doubtful",
-    "c": 75,
-    "n": "Ankle injury - 75% chance of playing"
+    "c": 50,
+    "n": "Ankle injury - 50% chance of playing"
    },
    {
     "p": "Wissa",
@@ -301,9 +318,9 @@
   "Nott'm Forest": [
    {
     "p": "McAtee",
-    "s": "injured",
-    "c": 0,
-    "n": "Hamstring injury - Expected back 2 Jan"
+    "s": "doubtful",
+    "c": 75,
+    "n": "Hamstring injury - 75% chance of playing"
    }
   ],
   "Spurs": [
@@ -312,12 +329,6 @@
     "s": "injured",
     "c": 0,
     "n": "Hamstring injury - Unknown return date"
-   },
-   {
-    "p": "Williams-Barnett",
-    "s": "injured",
-    "c": 0,
-    "n": "Fatigue - Expected back 26 Dec"
    }
   ],
   "Sunderland": [
@@ -335,9 +346,9 @@
    },
    {
     "p": "Brobbey",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Hamstring injury - 75% chance of playing"
+    "s": "injured",
+    "c": 0,
+    "n": "Unspecified injury - Unknown return date"
    },
    {
     "p": "Isidor",
