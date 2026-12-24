@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T07:18:44Z",
+ "updated": "2026-12-24T17:24:10Z",
  "teams": {
   "Arsenal": [
    {
@@ -204,22 +204,10 @@
   ],
   "Ipswich Town": [
    {
-    "p": "Davis",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Illness - 75% chance of playing"
-   },
-   {
     "p": "Palacios",
     "s": "injured",
     "c": 0,
     "n": "Hamstring injury - Unknown return date"
-   },
-   {
-    "p": "Philogene",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Illness - 75% chance of playing"
    }
   ],
   "Leeds": [
