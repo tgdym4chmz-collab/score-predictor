@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T11:12:43Z",
+ "updated": "2026-12-26T17:13:10Z",
  "teams": {
   "Arsenal": [
    {
@@ -23,20 +23,27 @@
     "n": "Suspended until 2 Jan"
    },
    {
+    "p": "Alysson",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
+   },
+   {
     "p": "Goretzka",
     "s": "injured",
     "c": 0,
     "n": "Unspecified injury - Expected back 16 Jan"
    }
   ],
-  "Bournemouth": [],
-  "Brentford": [
+  "Bournemouth": [
    {
-    "p": "Kelleher",
+    "p": "Truffert",
     "s": "suspended",
     "c": 0,
-    "n": "Suspended until 30 Dec"
-   },
+    "n": "Suspended until 2 Jan"
+   }
+  ],
+  "Brentford": [
    {
     "p": "Hickey",
     "s": "injured",
@@ -130,27 +137,8 @@
     "n": "Calf injury - Unknown return date"
    }
   ],
-  "Everton": [
-   {
-    "p": "Garner",
-    "s": "suspended",
-    "c": 0,
-    "n": "Suspended until 29 Dec"
-   }
-  ],
+  "Everton": [],
   "Fulham": [
-   {
-    "p": "Charles",
-    "s": "suspended",
-    "c": 0,
-    "n": "Suspended until 30 Dec"
-   },
-   {
-    "p": "Robinson",
-    "s": "suspended",
-    "c": 0,
-    "n": "Suspended until 30 Dec"
-   },
    {
     "p": "King",
     "s": "injured",
@@ -212,12 +200,6 @@
   ],
   "Leeds": [
    {
-    "p": "Ampadu",
-    "s": "suspended",
-    "c": 0,
-    "n": "Suspended until 29 Dec"
-   },
-   {
     "p": "Gudmundsson",
     "s": "doubtful",
     "c": 50,
@@ -228,12 +210,6 @@
     "s": "doubtful",
     "c": 50,
     "n": "Knock - 50% chance of playing"
-   },
-   {
-    "p": "Okafor",
-    "s": "doubtful",
-    "c": 50,
-    "n": "Thigh injury - 50% chance of playing"
    },
    {
     "p": "Aaronson",
@@ -321,6 +297,12 @@
     "n": "Knee injury - 50% chance of playing"
    },
    {
+    "p": "N.Angulo",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 2 Jan"
+   },
+   {
     "p": "Xhaka",
     "s": "injured",
     "c": 0,
@@ -331,12 +313,6 @@
     "s": "injured",
     "c": 0,
     "n": "Unspecified injury - Unknown return date"
-   },
-   {
-    "p": "Isidor",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Hamstring injury - 75% chance of playing"
    },
    {
     "p": "Rigg",
