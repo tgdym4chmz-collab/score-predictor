@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T11:20:04Z",
+ "updated": "2026-12-27T17:13:46Z",
  "teams": {
   "Arsenal": [
    {
@@ -73,10 +73,10 @@
   ],
   "Chelsea": [
    {
-    "p": "Colwill",
-    "s": "suspended",
-    "c": 0,
-    "n": "Suspended until 30 Dec"
+    "p": "João Pedro",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Knee injury - 75% chance of playing"
    },
    {
     "p": "Hato",
@@ -93,10 +93,10 @@
   ],
   "Coventry City": [
    {
-    "p": "Rudoni",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Shoulder injury - 75% chance of playing"
+    "p": "Yirenkyi",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 2 Jan"
    },
    {
     "p": "Awoniyi",
@@ -265,6 +265,12 @@
   "Man City": [],
   "Man Utd": [
    {
+    "p": "Cunha",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
+   },
+   {
     "p": "Martinez",
     "s": "doubtful",
     "c": 50,
@@ -285,14 +291,7 @@
     "n": "Head injury - 75% chance of playing"
    }
   ],
-  "Nott'm Forest": [
-   {
-    "p": "McAtee",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Hamstring injury - 75% chance of playing"
-   }
-  ],
+  "Nott'm Forest": [],
   "Spurs": [
    {
     "p": "Sávio",
