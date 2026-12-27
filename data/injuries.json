@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T07:06:11Z",
+ "updated": "2026-12-27T11:20:04Z",
  "teams": {
   "Arsenal": [
    {
@@ -277,7 +277,14 @@
     "n": "Hamstring injury - Unknown return date"
    }
   ],
-  "Newcastle": [],
+  "Newcastle": [
+   {
+    "p": "Thiaw",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Head injury - 75% chance of playing"
+   }
+  ],
   "Nott'm Forest": [
    {
     "p": "McAtee",
