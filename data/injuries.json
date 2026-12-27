@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:13:10Z",
+ "updated": "2026-12-27T07:06:11Z",
  "teams": {
   "Arsenal": [
    {
@@ -166,6 +166,12 @@
     "n": "Thigh injury - Unknown return date"
    },
    {
+    "p": "Mendy",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Thigh injury - 75% chance of playing"
+   },
+   {
     "p": "Coyle",
     "s": "injured",
     "c": 0,
@@ -178,19 +184,25 @@
     "n": "Calf injury - 50% chance of playing"
    },
    {
+    "p": "Gourna-Douath",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 2 Jan"
+   },
+   {
     "p": "Stroud",
     "s": "injured",
     "c": 0,
     "n": "Calf injury - Unknown return date"
-   },
-   {
-    "p": "Iroegbunam",
-    "s": "injured",
-    "c": 0,
-    "n": "Hamstring injury - Unknown return date"
    }
   ],
   "Ipswich Town": [
+   {
+    "p": "Emersonn",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
+   },
    {
     "p": "Palacios",
     "s": "injured",
@@ -220,16 +232,28 @@
   ],
   "Liverpool": [
    {
+    "p": "Kerkez",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 2 Jan"
+   },
+   {
     "p": "Virgil",
     "s": "doubtful",
     "c": 25,
     "n": "Knee injury - 25% chance of playing"
    },
    {
-    "p": "Araujo",
-    "s": "suspended",
-    "c": 0,
-    "n": "Suspended until 30 Dec"
+    "p": "Barcola",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
+   },
+   {
+    "p": "Gakpo",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
    },
    {
     "p": "Gravenberch",
@@ -253,26 +277,7 @@
     "n": "Hamstring injury - Unknown return date"
    }
   ],
-  "Newcastle": [
-   {
-    "p": "Dedić",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Hamstring injury - 75% chance of playing"
-   },
-   {
-    "p": "Burn",
-    "s": "doubtful",
-    "c": 50,
-    "n": "Ankle injury - 50% chance of playing"
-   },
-   {
-    "p": "Wissa",
-    "s": "suspended",
-    "c": 0,
-    "n": "Suspended until 30 Dec"
-   }
-  ],
+  "Newcastle": [],
   "Nott'm Forest": [
    {
     "p": "McAtee",
@@ -309,6 +314,12 @@
     "n": "Calf injury - Unknown return date"
    },
    {
+    "p": "Meunier",
+    "s": "doubtful",
+    "c": 25,
+    "n": "Muscular injury - 25% chance of playing"
+   },
+   {
     "p": "Brobbey",
     "s": "injured",
     "c": 0,
@@ -319,12 +330,6 @@
     "s": "doubtful",
     "c": 75,
     "n": "Unspecified injury - 75% chance of playing"
-   },
-   {
-    "p": "Talbi",
-    "s": "injured",
-    "c": 0,
-    "n": "Hamstring injury - Expected back 16 Jan"
    }
   ]
  }
