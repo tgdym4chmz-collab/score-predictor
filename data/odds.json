@@ -1,40 +1,12 @@
 {
- "updated": "2026-12-28T07:39:27Z",
+ "updated": "2026-12-28T17:28:35Z",
  "credits": {
   "month": "2026-12",
-  "used": 72,
+  "used": 74,
   "limit": 360
  },
  "notes": [],
  "games": [
-  {
-   "id": "35e5fdddd98872b3c4efe4a58ce46563",
-   "comp": "Premier League",
-   "kickoff": "2026-12-27T14:00:00Z",
-   "home": "Coventry City",
-   "away": "Chelsea",
-   "books": 21,
-   "h": 4.8,
-   "d": 4.1,
-   "a": 1.62,
-   "over": 1.64,
-   "under": 2.3,
-   "fetched": "2026-12-27T11:20:04Z"
-  },
-  {
-   "id": "5b74cd66d034e40568553b0e702b69f1",
-   "comp": "Premier League",
-   "kickoff": "2026-12-27T16:30:00Z",
-   "home": "Manchester United",
-   "away": "Nottingham Forest",
-   "books": 21,
-   "h": 2.05,
-   "d": 3.6,
-   "a": 3.4,
-   "over": 1.63,
-   "under": 2.23,
-   "fetched": "2026-12-27T11:20:04Z"
-  },
   {
    "id": "66cb0f1b125af7ca4659af3183762b24",
    "comp": "Premier League",
@@ -58,10 +30,10 @@
    "books": 21,
    "h": 4.33,
    "d": 3.5,
-   "a": 1.8,
-   "over": 2.01,
-   "under": 1.76,
-   "fetched": "2026-12-28T07:39:27Z"
+   "a": 1.83,
+   "over": 2.06,
+   "under": 1.73,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "7b8e9fbe2e01f6d226912da50200056b",
@@ -70,12 +42,12 @@
    "home": "Tottenham Hotspur",
    "away": "Brighton and Hove Albion",
    "books": 21,
-   "h": 2.85,
-   "d": 3.4,
-   "a": 2.43,
-   "over": 1.8,
-   "under": 1.975,
-   "fetched": "2026-12-28T07:39:27Z"
+   "h": 2.8,
+   "d": 3.35,
+   "a": 2.45,
+   "over": 1.815,
+   "under": 1.99,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "bcbe960e6a5b39536305f784e72be6c9",
@@ -86,10 +58,10 @@
    "books": 21,
    "h": 5.0,
    "d": 4.2,
-   "a": 1.62,
-   "over": 1.6,
-   "under": 2.35,
-   "fetched": "2026-12-28T07:39:27Z"
+   "a": 1.61,
+   "over": 1.61,
+   "under": 2.3,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "59173e89b34c91bdb63264dfe7bc8d44",
@@ -98,12 +70,12 @@
    "home": "Coventry City",
    "away": "Brentford",
    "books": 21,
-   "h": 4.0,
+   "h": 4.2,
    "d": 3.9,
-   "a": 1.77,
-   "over": 1.57,
-   "under": 2.38,
-   "fetched": "2026-12-28T07:39:27Z"
+   "a": 1.75,
+   "over": 1.6,
+   "under": 2.32,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "614e16c3fea8e90c03ccb61f5f66eea7",
@@ -112,12 +84,12 @@
    "home": "Crystal Palace",
    "away": "Bournemouth",
    "books": 21,
-   "h": 3.4,
-   "d": 3.7,
-   "a": 2.0,
-   "over": 1.67,
-   "under": 2.2,
-   "fetched": "2026-12-28T07:39:27Z"
+   "h": 3.3,
+   "d": 3.6,
+   "a": 2.05,
+   "over": 1.64,
+   "under": 2.23,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "dd26c58d8d16d61459d2f466db206ed5",
@@ -126,12 +98,12 @@
    "home": "Fulham",
    "away": "Arsenal",
    "books": 21,
-   "h": 6.0,
-   "d": 4.4,
-   "a": 1.46,
+   "h": 6.4,
+   "d": 4.35,
+   "a": 1.45,
    "over": 1.7,
    "under": 2.12,
-   "fetched": "2026-12-28T07:39:27Z"
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "f75d58e41afc77de7f5e1fbf892a579d",
@@ -140,12 +112,12 @@
    "home": "Manchester United",
    "away": "Sunderland",
    "books": 21,
-   "h": 1.57,
-   "d": 4.2,
-   "a": 5.25,
-   "over": 1.71,
+   "h": 1.55,
+   "d": 4.33,
+   "a": 5.0,
+   "over": 1.66,
    "under": 2.25,
-   "fetched": "2026-12-28T07:39:27Z"
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "7173e037440dfe4d2677523af25d7a9c",
@@ -156,10 +128,10 @@
    "books": 21,
    "h": 2.1,
    "d": 3.5,
-   "a": 3.3,
-   "over": 1.775,
-   "under": 1.995,
-   "fetched": "2026-12-28T07:39:27Z"
+   "a": 3.35,
+   "over": 1.815,
+   "under": 1.95,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "3a22512dccf13c475e6592e80fc898e3",
@@ -173,7 +145,7 @@
    "a": 2.45,
    "over": null,
    "under": null,
-   "fetched": "2026-12-28T07:39:27Z"
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "9c2249676e25040a6e28e430b8067ed3",
@@ -184,10 +156,10 @@
    "books": 20,
    "h": 5.0,
    "d": 4.33,
-   "a": 1.57,
-   "over": 1.54,
-   "under": 2.43,
-   "fetched": "2026-12-28T07:39:27Z"
+   "a": 1.56,
+   "over": 1.51,
+   "under": 2.5,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "13207f9928ae7f8b9c7649a7cd22d9db",
@@ -201,7 +173,7 @@
    "a": 4.15,
    "over": 2.02,
    "under": 1.77,
-   "fetched": "2026-12-28T07:39:27Z"
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "463e4b62d1ce56e5db8c960ad4543782",
@@ -211,11 +183,11 @@
    "away": "Manchester United",
    "books": 20,
    "h": 1.67,
-   "d": 4.1,
-   "a": 4.4,
-   "over": null,
-   "under": null,
-   "fetched": "2026-12-28T07:39:27Z"
+   "d": 4.15,
+   "a": 4.45,
+   "over": 1.53,
+   "under": 2.45,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "b8a1f873d3951ef7d81eac51e422e5e3",
@@ -225,11 +197,11 @@
    "away": "Ipswich Town",
    "books": 20,
    "h": 1.18,
-   "d": 7.25,
+   "d": 7.0,
    "a": 13.0,
    "over": null,
    "under": null,
-   "fetched": "2026-12-28T07:39:27Z"
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "65fb374c9824e5fc73c075002d5bf2d9",
@@ -238,12 +210,12 @@
    "home": "Brentford",
    "away": "Crystal Palace",
    "books": 20,
-   "h": 1.605,
+   "h": 1.62,
    "d": 4.2,
-   "a": 4.8,
-   "over": 1.61,
-   "under": 2.28,
-   "fetched": "2026-12-28T07:39:27Z"
+   "a": 4.75,
+   "over": 1.58,
+   "under": 2.4,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "0adfaae378e6b3c226a470a9b771409e",
@@ -253,11 +225,11 @@
    "away": "Coventry City",
    "books": 20,
    "h": 1.25,
-   "d": 6.175,
+   "d": 6.5,
    "a": 9.0,
    "over": null,
    "under": null,
-   "fetched": "2026-12-28T07:39:27Z"
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
@@ -270,8 +242,8 @@
    "d": 3.4,
    "a": 3.95,
    "over": 1.97,
-   "under": 1.785,
-   "fetched": "2026-12-28T07:39:27Z"
+   "under": 1.78,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "ffc65ae8ead9100f9beb4b2f1733b70f",
@@ -285,7 +257,7 @@
    "a": 3.6,
    "over": 2.23,
    "under": 1.67,
-   "fetched": "2026-12-28T07:39:27Z"
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "abc1f8407d11fdad443f46c5e26ae3ed",
@@ -298,8 +270,8 @@
    "d": 3.6,
    "a": 3.0,
    "over": 1.62,
-   "under": 2.3,
-   "fetched": "2026-12-28T07:39:27Z"
+   "under": 2.25,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "6776264263d5e568f589adf3611aea7b",
@@ -311,9 +283,9 @@
    "h": 1.82,
    "d": 3.875,
    "a": 3.8,
-   "over": 1.58,
-   "under": 2.44,
-   "fetched": "2026-12-28T07:39:27Z"
+   "over": 1.585,
+   "under": 2.425,
+   "fetched": "2026-12-28T17:28:35Z"
   },
   {
    "id": "71ae98755d91051c7f0644ef3f811520",
@@ -324,10 +296,10 @@
    "books": 20,
    "h": 1.6,
    "d": 4.33,
-   "a": 4.75,
+   "a": 4.675,
    "over": null,
    "under": null,
-   "fetched": "2026-12-28T07:39:27Z"
+   "fetched": "2026-12-28T17:28:35Z"
   }
  ]
 }

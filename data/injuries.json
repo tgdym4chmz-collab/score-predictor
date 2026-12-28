@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-28T07:39:27Z",
+ "updated": "2026-12-28T17:28:35Z",
  "teams": {
   "Arsenal": [
    {
     "p": "Saka",
     "s": "injured",
     "c": 0,
-    "n": "Thigh injury - Expected back 30 Dec"
+    "n": "Thigh injury - Expected back 2 Jan"
    }
   ],
   "Aston Villa": [
@@ -161,9 +161,9 @@
    },
    {
     "p": "Coyle",
-    "s": "injured",
-    "c": 0,
-    "n": "Concussion - Expected back 29 Dec"
+    "s": "doubtful",
+    "c": 25,
+    "n": "Concussion - 25% chance of playing"
    },
    {
     "p": "Giles",
@@ -285,7 +285,26 @@
     "n": "Head injury - 75% chance of playing"
    }
   ],
-  "Nott'm Forest": [],
+  "Nott'm Forest": [
+   {
+    "p": "Jair Cunha",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Knee injury - 75% chance of playing"
+   },
+   {
+    "p": "Schlager",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Knee injury - 75% chance of playing"
+   },
+   {
+    "p": "Muñoz",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Knee injury - 75% chance of playing"
+   }
+  ],
   "Spurs": [
    {
     "p": "Sávio",
