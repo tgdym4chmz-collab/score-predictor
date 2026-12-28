@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T17:13:46Z",
+ "updated": "2026-12-28T07:39:27Z",
  "teams": {
   "Arsenal": [
    {
@@ -106,18 +106,6 @@
    }
   ],
   "Crystal Palace": [
-   {
-    "p": "Mitchell",
-    "s": "doubtful",
-    "c": 50,
-    "n": "Knee injury - 50% chance of playing"
-   },
-   {
-    "p": "Strand Larsen",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Ankle injury - 75% chance of playing"
-   },
    {
     "p": "Timber",
     "s": "injured",
@@ -281,6 +269,12 @@
     "s": "injured",
     "c": 0,
     "n": "Hamstring injury - Unknown return date"
+   },
+   {
+    "p": "Dorgu",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Knock - 75% chance of playing"
    }
   ],
   "Newcastle": [
