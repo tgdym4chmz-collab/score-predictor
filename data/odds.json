@@ -1,26 +1,12 @@
 {
- "updated": "2026-12-28T17:28:35Z",
+ "updated": "2026-12-29T07:30:53Z",
  "credits": {
   "month": "2026-12",
-  "used": 74,
+  "used": 76,
   "limit": 360
  },
  "notes": [],
  "games": [
-  {
-   "id": "66cb0f1b125af7ca4659af3183762b24",
-   "comp": "Premier League",
-   "kickoff": "2026-12-27T19:00:00Z",
-   "home": "Crystal Palace",
-   "away": "Arsenal",
-   "books": 21,
-   "h": 8.0,
-   "d": 5.0,
-   "a": 1.36,
-   "over": null,
-   "under": null,
-   "fetched": "2026-12-27T17:13:46Z"
-  },
   {
    "id": "11f8dde7b5944d106be79aee8c88f4db",
    "comp": "Premier League",
@@ -28,12 +14,12 @@
    "home": "Hull City",
    "away": "Leeds United",
    "books": 21,
-   "h": 4.33,
+   "h": 4.5,
    "d": 3.5,
-   "a": 1.83,
+   "a": 1.8,
    "over": 2.06,
    "under": 1.73,
-   "fetched": "2026-12-28T17:28:35Z"
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "7b8e9fbe2e01f6d226912da50200056b",
@@ -42,12 +28,12 @@
    "home": "Tottenham Hotspur",
    "away": "Brighton and Hove Albion",
    "books": 21,
-   "h": 2.8,
-   "d": 3.35,
-   "a": 2.45,
-   "over": 1.815,
-   "under": 1.99,
-   "fetched": "2026-12-28T17:28:35Z"
+   "h": 3.1,
+   "d": 3.4,
+   "a": 2.23,
+   "over": 1.8,
+   "under": 2.01,
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "bcbe960e6a5b39536305f784e72be6c9",
@@ -58,10 +44,10 @@
    "books": 21,
    "h": 5.0,
    "d": 4.2,
-   "a": 1.61,
-   "over": 1.61,
-   "under": 2.3,
-   "fetched": "2026-12-28T17:28:35Z"
+   "a": 1.6,
+   "over": 1.57,
+   "under": 2.35,
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "59173e89b34c91bdb63264dfe7bc8d44",
@@ -71,11 +57,11 @@
    "away": "Brentford",
    "books": 21,
    "h": 4.2,
-   "d": 3.9,
-   "a": 1.75,
-   "over": 1.6,
-   "under": 2.32,
-   "fetched": "2026-12-28T17:28:35Z"
+   "d": 4.0,
+   "a": 1.73,
+   "over": 1.57,
+   "under": 2.315,
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "614e16c3fea8e90c03ccb61f5f66eea7",
@@ -84,12 +70,12 @@
    "home": "Crystal Palace",
    "away": "Bournemouth",
    "books": 21,
-   "h": 3.3,
-   "d": 3.6,
-   "a": 2.05,
-   "over": 1.64,
-   "under": 2.23,
-   "fetched": "2026-12-28T17:28:35Z"
+   "h": 3.4,
+   "d": 3.7,
+   "a": 2.0,
+   "over": 1.63,
+   "under": 2.215,
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "dd26c58d8d16d61459d2f466db206ed5",
@@ -98,12 +84,12 @@
    "home": "Fulham",
    "away": "Arsenal",
    "books": 21,
-   "h": 6.4,
+   "h": 6.5,
    "d": 4.35,
    "a": 1.45,
    "over": 1.7,
-   "under": 2.12,
-   "fetched": "2026-12-28T17:28:35Z"
+   "under": 2.14,
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "f75d58e41afc77de7f5e1fbf892a579d",
@@ -114,10 +100,10 @@
    "books": 21,
    "h": 1.55,
    "d": 4.33,
-   "a": 5.0,
+   "a": 5.25,
    "over": 1.66,
-   "under": 2.25,
-   "fetched": "2026-12-28T17:28:35Z"
+   "under": 2.2,
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "7173e037440dfe4d2677523af25d7a9c",
@@ -126,12 +112,12 @@
    "home": "Newcastle United",
    "away": "Nottingham Forest",
    "books": 21,
-   "h": 2.1,
+   "h": 2.08,
    "d": 3.5,
    "a": 3.35,
    "over": 1.815,
-   "under": 1.95,
-   "fetched": "2026-12-28T17:28:35Z"
+   "under": 1.94,
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "3a22512dccf13c475e6592e80fc898e3",
@@ -145,7 +131,7 @@
    "a": 2.45,
    "over": null,
    "under": null,
-   "fetched": "2026-12-28T17:28:35Z"
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "9c2249676e25040a6e28e430b8067ed3",
@@ -155,11 +141,11 @@
    "away": "Chelsea",
    "books": 20,
    "h": 5.0,
-   "d": 4.33,
-   "a": 1.56,
-   "over": 1.51,
-   "under": 2.5,
-   "fetched": "2026-12-28T17:28:35Z"
+   "d": 4.2,
+   "a": 1.6,
+   "over": 1.635,
+   "under": 2.36,
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "13207f9928ae7f8b9c7649a7cd22d9db",
@@ -170,10 +156,10 @@
    "books": 20,
    "h": 1.85,
    "d": 3.4,
-   "a": 4.15,
+   "a": 4.2,
    "over": 2.02,
    "under": 1.77,
-   "fetched": "2026-12-28T17:28:35Z"
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "463e4b62d1ce56e5db8c960ad4543782",
@@ -187,7 +173,7 @@
    "a": 4.45,
    "over": 1.53,
    "under": 2.45,
-   "fetched": "2026-12-28T17:28:35Z"
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "b8a1f873d3951ef7d81eac51e422e5e3",
@@ -201,7 +187,7 @@
    "a": 13.0,
    "over": null,
    "under": null,
-   "fetched": "2026-12-28T17:28:35Z"
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "65fb374c9824e5fc73c075002d5bf2d9",
@@ -214,8 +200,8 @@
    "d": 4.2,
    "a": 4.75,
    "over": 1.58,
-   "under": 2.4,
-   "fetched": "2026-12-28T17:28:35Z"
+   "under": 2.38,
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "0adfaae378e6b3c226a470a9b771409e",
@@ -229,7 +215,7 @@
    "a": 9.0,
    "over": null,
    "under": null,
-   "fetched": "2026-12-28T17:28:35Z"
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
@@ -242,8 +228,8 @@
    "d": 3.4,
    "a": 3.95,
    "over": 1.97,
-   "under": 1.78,
-   "fetched": "2026-12-28T17:28:35Z"
+   "under": 1.785,
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "ffc65ae8ead9100f9beb4b2f1733b70f",
@@ -255,9 +241,9 @@
    "h": 2.05,
    "d": 3.25,
    "a": 3.6,
-   "over": 2.23,
-   "under": 1.67,
-   "fetched": "2026-12-28T17:28:35Z"
+   "over": 2.2,
+   "under": 1.65,
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "abc1f8407d11fdad443f46c5e26ae3ed",
@@ -271,7 +257,7 @@
    "a": 3.0,
    "over": 1.62,
    "under": 2.25,
-   "fetched": "2026-12-28T17:28:35Z"
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "6776264263d5e568f589adf3611aea7b",
@@ -281,11 +267,11 @@
    "away": "Newcastle United",
    "books": 20,
    "h": 1.82,
-   "d": 3.875,
+   "d": 3.8,
    "a": 3.8,
-   "over": 1.585,
+   "over": 1.58,
    "under": 2.425,
-   "fetched": "2026-12-28T17:28:35Z"
+   "fetched": "2026-12-29T07:30:53Z"
   },
   {
    "id": "71ae98755d91051c7f0644ef3f811520",
@@ -299,7 +285,7 @@
    "a": 4.675,
    "over": null,
    "under": null,
-   "fetched": "2026-12-28T17:28:35Z"
+   "fetched": "2026-12-29T07:30:53Z"
   }
  ]
 }
