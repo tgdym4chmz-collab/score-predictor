@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:30:53Z",
+ "updated": "2026-12-29T17:28:39Z",
  "teams": {
   "Arsenal": [
    {
@@ -12,9 +12,9 @@
   "Aston Villa": [
    {
     "p": "Lindelöf",
-    "s": "injured",
-    "c": 0,
-    "n": "Hamstring injury - Expected back 2 Jan"
+    "s": "doubtful",
+    "c": 50,
+    "n": "Hamstring injury - 50% chance of playing"
    },
    {
     "p": "Gomes",
@@ -44,6 +44,12 @@
    }
   ],
   "Brentford": [
+   {
+    "p": "Jensen",
+    "s": "injured",
+    "c": 0,
+    "n": "Knock - Unknown return date"
+   },
    {
     "p": "Hickey",
     "s": "injured",
@@ -85,6 +91,12 @@
     "n": "Back injury - Unknown return date"
    },
    {
+    "p": "Palestra",
+    "s": "injured",
+    "c": 0,
+    "n": "Unspecified injury - Unknown return date"
+   },
+   {
     "p": "James",
     "s": "injured",
     "c": 0,
@@ -120,9 +132,9 @@
    },
    {
     "p": "Chilwell",
-    "s": "injured",
-    "c": 0,
-    "n": "Calf injury - Unknown return date"
+    "s": "doubtful",
+    "c": 50,
+    "n": "Calf injury - 50% chance of playing"
    }
   ],
   "Everton": [],
@@ -161,9 +173,9 @@
    },
    {
     "p": "Coyle",
-    "s": "doubtful",
-    "c": 25,
-    "n": "Concussion - 25% chance of playing"
+    "s": "injured",
+    "c": 0,
+    "n": "Concussion - Expected back 2 Jan"
    },
    {
     "p": "Giles",
@@ -185,12 +197,6 @@
    }
   ],
   "Ipswich Town": [
-   {
-    "p": "Emersonn",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
-   },
    {
     "p": "Palacios",
     "s": "injured",
@@ -228,8 +234,8 @@
    {
     "p": "Virgil",
     "s": "doubtful",
-    "c": 25,
-    "n": "Knee injury - 25% chance of playing"
+    "c": 50,
+    "n": "Knee injury - 50% chance of playing"
    },
    {
     "p": "Barcola",
@@ -255,14 +261,14 @@
    {
     "p": "Cunha",
     "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
+    "c": 50,
+    "n": "Unspecified injury - 50% chance of playing"
    },
    {
     "p": "Martinez",
     "s": "doubtful",
-    "c": 50,
-    "n": "Unspecified injury - 50% chance of playing"
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
    },
    {
     "p": "Yoro",
@@ -275,6 +281,18 @@
     "s": "doubtful",
     "c": 75,
     "n": "Knock - 75% chance of playing"
+   },
+   {
+    "p": "Mount",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
+   },
+   {
+    "p": "Zirkzee",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Illness - 75% chance of playing"
    }
   ],
   "Newcastle": [
@@ -347,8 +365,8 @@
    {
     "p": "Rigg",
     "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
+    "c": 50,
+    "n": "Unspecified injury - 50% chance of playing"
    }
   ]
  }
