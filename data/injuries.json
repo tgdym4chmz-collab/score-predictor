@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T07:19:12Z",
+ "updated": "2026-12-30T17:26:42Z",
  "teams": {
   "Arsenal": [
    {
@@ -64,12 +64,6 @@
    }
   ],
   "Brighton": [
-   {
-    "p": "Boscagli",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
-   },
    {
     "p": "Dunk",
     "s": "injured",
