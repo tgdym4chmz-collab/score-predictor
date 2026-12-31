@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:26:42Z",
+ "updated": "2026-12-31T07:22:59Z",
  "teams": {
   "Arsenal": [
    {
@@ -17,16 +17,10 @@
     "n": "Hamstring injury - 50% chance of playing"
    },
    {
-    "p": "Gomes",
+    "p": "Mings",
     "s": "suspended",
     "c": 0,
-    "n": "Suspended until 2 Jan"
-   },
-   {
-    "p": "Alysson",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
+    "n": "Suspended until 16 Jan"
    },
    {
     "p": "Goretzka",
@@ -37,10 +31,16 @@
   ],
   "Bournemouth": [
    {
-    "p": "Truffert",
+    "p": "Hill",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Head injury - 75% chance of playing"
+   },
+   {
+    "p": "Christie",
     "s": "suspended",
     "c": 0,
-    "n": "Suspended until 2 Jan"
+    "n": "Suspended until 5 Jan"
    }
   ],
   "Brentford": [
@@ -79,10 +79,10 @@
   ],
   "Chelsea": [
    {
-    "p": "João Pedro",
+    "p": "Welbeck",
     "s": "doubtful",
     "c": 75,
-    "n": "Knee injury - 75% chance of playing"
+    "n": "Unspecified injury - 75% chance of playing"
    },
    {
     "p": "Hato",
@@ -105,10 +105,10 @@
   ],
   "Coventry City": [
    {
-    "p": "Yirenkyi",
+    "p": "Onyeka",
     "s": "suspended",
     "c": 0,
-    "n": "Suspended until 2 Jan"
+    "n": "Suspended until 6 Jan"
    },
    {
     "p": "Awoniyi",
@@ -118,6 +118,12 @@
    }
   ],
   "Crystal Palace": [
+   {
+    "p": "Kamada",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 6 Jan"
+   },
    {
     "p": "Timber",
     "s": "injured",
@@ -167,9 +173,9 @@
    },
    {
     "p": "Mendy",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Thigh injury - 75% chance of playing"
+    "s": "injured",
+    "c": 0,
+    "n": "Hamstring injury - Expected back 31 Jan"
    },
    {
     "p": "Coyle",
@@ -192,6 +198,12 @@
   ],
   "Ipswich Town": [
    {
+    "p": "Lukić",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
+   },
+   {
     "p": "Palacios",
     "s": "injured",
     "c": 0,
@@ -208,12 +220,6 @@
   ],
   "Liverpool": [
    {
-    "p": "Kerkez",
-    "s": "suspended",
-    "c": 0,
-    "n": "Suspended until 2 Jan"
-   },
-   {
     "p": "Virgil",
     "s": "doubtful",
     "c": 50,
@@ -223,7 +229,13 @@
     "p": "Barcola",
     "s": "doubtful",
     "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
+    "n": "Leg injury - 75% chance of playing"
+   },
+   {
+    "p": "Munoz",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Illness - 75% chance of playing"
    },
    {
     "p": "Gakpo",
@@ -253,56 +265,50 @@
     "n": "Unspecified injury - 75% chance of playing"
    },
    {
+    "p": "Andrey Santos",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 7 Jan"
+   },
+   {
     "p": "Yoro",
     "s": "injured",
     "c": 0,
     "n": "Hamstring injury - Unknown return date"
    },
    {
-    "p": "Dorgu",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Knock - 75% chance of playing"
-   },
-   {
     "p": "Mount",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
-   },
-   {
-    "p": "Zirkzee",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Illness - 75% chance of playing"
+    "s": "injured",
+    "c": 0,
+    "n": "Unspecified injury - Unknown return date"
    }
   ],
   "Newcastle": [
    {
-    "p": "Thiaw",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Head injury - 75% chance of playing"
+    "p": "Burn",
+    "s": "suspended",
+    "c": 0,
+    "n": "Suspended until 16 Jan"
    }
   ],
   "Nott'm Forest": [
-   {
-    "p": "Jair Cunha",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Knee injury - 75% chance of playing"
-   },
-   {
-    "p": "Schlager",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Knee injury - 75% chance of playing"
-   },
    {
     "p": "Muñoz",
     "s": "doubtful",
     "c": 75,
     "n": "Knee injury - 75% chance of playing"
+   },
+   {
+    "p": "Ndoye",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Thigh injury - 75% chance of playing"
+   },
+   {
+    "p": "Diomande",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Illness - 75% chance of playing"
    }
   ],
   "Spurs": [
@@ -327,18 +333,6 @@
   ],
   "Sunderland": [
    {
-    "p": "E.Le Fée",
-    "s": "doubtful",
-    "c": 50,
-    "n": "Knee injury - 50% chance of playing"
-   },
-   {
-    "p": "N.Angulo",
-    "s": "suspended",
-    "c": 0,
-    "n": "Suspended until 2 Jan"
-   },
-   {
     "p": "Xhaka",
     "s": "injured",
     "c": 0,
@@ -361,6 +355,12 @@
     "s": "doubtful",
     "c": 50,
     "n": "Unspecified injury - 50% chance of playing"
+   },
+   {
+    "p": "Talbi",
+    "s": "injured",
+    "c": 0,
+    "n": "Hamstring injury - Expected back 16 Jan"
    }
   ]
  }
