@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:22:59Z",
+ "updated": "2026-12-31T17:28:03Z",
  "teams": {
   "Arsenal": [
    {
@@ -126,9 +126,9 @@
    },
    {
     "p": "Timber",
-    "s": "injured",
-    "c": 0,
-    "n": "Ankle injury - Expected back 2 Jan"
+    "s": "doubtful",
+    "c": 50,
+    "n": "Ankle injury - 50% chance of playing"
    },
    {
     "p": "Mateta",
@@ -138,9 +138,9 @@
    },
    {
     "p": "Chilwell",
-    "s": "doubtful",
-    "c": 50,
-    "n": "Calf injury - 50% chance of playing"
+    "s": "injured",
+    "c": 0,
+    "n": "Calf injury - Expected back 24 Jan"
    }
   ],
   "Everton": [],
@@ -179,9 +179,9 @@
    },
    {
     "p": "Coyle",
-    "s": "injured",
-    "c": 0,
-    "n": "Concussion - Expected back 2 Jan"
+    "s": "doubtful",
+    "c": 75,
+    "n": "Concussion - 75% chance of playing"
    },
    {
     "p": "Stroud",
@@ -301,8 +301,14 @@
    {
     "p": "Ndoye",
     "s": "doubtful",
+    "c": 25,
+    "n": "Thigh injury - 25% chance of playing"
+   },
+   {
+    "p": "Milenković",
+    "s": "doubtful",
     "c": 75,
-    "n": "Thigh injury - 75% chance of playing"
+    "n": "Ankle injury - 75% chance of playing"
    },
    {
     "p": "Diomande",
