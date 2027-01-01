@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:26:19Z",
+ "updated": "2027-01-01T17:23:07Z",
  "teams": {
   "Arsenal": [
    {
@@ -178,16 +178,10 @@
     "n": "Hamstring injury - Expected back 31 Jan"
    },
    {
-    "p": "Coyle",
-    "s": "doubtful",
-    "c": 75,
-    "n": "Concussion - 75% chance of playing"
-   },
-   {
     "p": "Stroud",
-    "s": "injured",
-    "c": 0,
-    "n": "Calf injury - Unknown return date"
+    "s": "doubtful",
+    "c": 50,
+    "n": "Calf injury - 50% chance of playing"
    },
    {
     "p": "Iroegbunam",
@@ -200,8 +194,8 @@
    {
     "p": "Lukić",
     "s": "doubtful",
-    "c": 75,
-    "n": "Unspecified injury - 75% chance of playing"
+    "c": 50,
+    "n": "Hamstring injury - 50% chance of playing"
    },
    {
     "p": "Palacios",
@@ -220,10 +214,16 @@
   ],
   "Liverpool": [
    {
+    "p": "Kerkez",
+    "s": "doubtful",
+    "c": 75,
+    "n": "Illness - 75% chance of playing"
+   },
+   {
     "p": "Virgil",
     "s": "doubtful",
-    "c": 50,
-    "n": "Knee injury - 50% chance of playing"
+    "c": 25,
+    "n": "Knee injury - 25% chance of playing"
    },
    {
     "p": "Barcola",
@@ -245,9 +245,9 @@
    },
    {
     "p": "Gravenberch",
-    "s": "injured",
-    "c": 0,
-    "n": "Foot injury - Unknown return date"
+    "s": "doubtful",
+    "c": 50,
+    "n": "Foot injury - 50% chance of playing"
    }
   ],
   "Man City": [],
@@ -302,7 +302,7 @@
     "p": "Ndoye",
     "s": "doubtful",
     "c": 25,
-    "n": "Thigh injury - 25% chance of playing"
+    "n": "Hip injury - 25% chance of playing"
    },
    {
     "p": "Milenković",
@@ -347,8 +347,8 @@
    {
     "p": "Meunier",
     "s": "doubtful",
-    "c": 25,
-    "n": "Muscular injury - 25% chance of playing"
+    "c": 50,
+    "n": "Muscular injury - 50% chance of playing"
    },
    {
     "p": "Brobbey",
@@ -359,8 +359,8 @@
    {
     "p": "Rigg",
     "s": "doubtful",
-    "c": 50,
-    "n": "Unspecified injury - 50% chance of playing"
+    "c": 75,
+    "n": "Unspecified injury - 75% chance of playing"
    },
    {
     "p": "Talbi",

@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-01T11:26:19Z",
+ "updated": "2027-01-01T17:23:07Z",
  "credits": {
   "month": "2027-01",
-  "used": 8,
+  "used": 12,
   "limit": 360
  },
  "notes": [],
@@ -15,11 +15,11 @@
    "away": "Everton",
    "books": 21,
    "h": 1.83,
-   "d": 3.5,
+   "d": 3.45,
    "a": 4.5,
-   "over": 2.08,
-   "under": 1.715,
-   "fetched": "2027-01-01T11:26:19Z"
+   "over": 2.09,
+   "under": 1.705,
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "463e4b62d1ce56e5db8c960ad4543782",
@@ -28,12 +28,12 @@
    "home": "Brighton and Hove Albion",
    "away": "Manchester United",
    "books": 21,
-   "h": 1.8,
-   "d": 3.9,
-   "a": 3.9,
-   "over": 1.56,
-   "under": 2.4,
-   "fetched": "2027-01-01T11:26:19Z"
+   "h": 1.75,
+   "d": 4.0,
+   "a": 4.0,
+   "over": null,
+   "under": null,
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "b8a1f873d3951ef7d81eac51e422e5e3",
@@ -42,12 +42,12 @@
    "home": "Arsenal",
    "away": "Ipswich Town",
    "books": 21,
-   "h": 1.16,
-   "d": 7.5,
-   "a": 15.0,
+   "h": 1.14,
+   "d": 8.5,
+   "a": 17.0,
    "over": null,
    "under": null,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "65fb374c9824e5fc73c075002d5bf2d9",
@@ -56,12 +56,12 @@
    "home": "Brentford",
    "away": "Crystal Palace",
    "books": 21,
-   "h": 1.6,
-   "d": 4.2,
-   "a": 5.0,
-   "over": 1.6,
+   "h": 1.56,
+   "d": 4.25,
+   "a": 5.25,
+   "over": 1.57,
    "under": 2.35,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "0adfaae378e6b3c226a470a9b771409e",
@@ -71,11 +71,11 @@
    "away": "Coventry City",
    "books": 21,
    "h": 1.22,
-   "d": 6.5,
+   "d": 6.75,
    "a": 10.0,
    "over": null,
    "under": null,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
@@ -84,12 +84,12 @@
    "home": "Nottingham Forest",
    "away": "Fulham",
    "books": 21,
-   "h": 1.87,
+   "h": 1.85,
    "d": 3.5,
-   "a": 4.0,
-   "over": 1.975,
+   "a": 4.2,
+   "over": 1.97,
    "under": 1.8,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "ffc65ae8ead9100f9beb4b2f1733b70f",
@@ -99,11 +99,11 @@
    "away": "Hull City",
    "books": 21,
    "h": 2.0,
-   "d": 3.3,
-   "a": 3.9,
-   "over": 2.175,
-   "under": 1.665,
-   "fetched": "2027-01-01T11:26:19Z"
+   "d": 3.2,
+   "a": 4.0,
+   "over": 2.29,
+   "under": 1.595,
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "abc1f8407d11fdad443f46c5e26ae3ed",
@@ -112,12 +112,12 @@
    "home": "Bournemouth",
    "away": "Aston Villa",
    "books": 21,
-   "h": 2.25,
+   "h": 2.2,
    "d": 3.6,
-   "a": 2.88,
+   "a": 3.0,
    "over": 1.6,
    "under": 2.32,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "6776264263d5e568f589adf3611aea7b",
@@ -129,9 +129,9 @@
    "h": 1.75,
    "d": 4.0,
    "a": 4.2,
-   "over": 1.55,
-   "under": 2.43,
-   "fetched": "2027-01-01T11:26:19Z"
+   "over": 1.54,
+   "under": 2.45,
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "71ae98755d91051c7f0644ef3f811520",
@@ -140,12 +140,12 @@
    "home": "Manchester City",
    "away": "Tottenham Hotspur",
    "books": 20,
-   "h": 1.67,
+   "h": 1.645,
    "d": 4.1,
-   "a": 4.55,
-   "over": 1.605,
-   "under": 2.425,
-   "fetched": "2027-01-01T11:26:19Z"
+   "a": 4.6,
+   "over": 1.55,
+   "under": 2.35,
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "c2b760b9a197194db1ae104034a63e8f",
@@ -159,7 +159,7 @@
    "a": 5.5,
    "over": 1.57,
    "under": 2.35,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "5c4b83fbb411571b645096c98ebeffb2",
@@ -173,7 +173,7 @@
    "a": 4.33,
    "over": 1.63,
    "under": 2.25,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "288275191e73a3da4fd9b53a3f0275d8",
@@ -187,7 +187,7 @@
    "a": 2.39,
    "over": 1.73,
    "under": 2.06,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "75c97460d6ed0fafc38f640b2cee35ff",
@@ -199,9 +199,9 @@
    "h": 1.56,
    "d": 4.0,
    "a": 5.5,
-   "over": 1.81,
+   "over": 1.805,
    "under": 1.935,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "33c6284a1177c7cbc60698777868259e",
@@ -213,9 +213,9 @@
    "h": 4.6,
    "d": 4.0,
    "a": 1.67,
-   "over": 1.7,
+   "over": 1.71,
    "under": 2.1,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "30d689f0caf857d602baf1e665ce1163",
@@ -227,9 +227,9 @@
    "h": 4.0,
    "d": 3.8,
    "a": 1.79,
-   "over": 1.65,
+   "over": 1.66,
    "under": 2.18,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "5ea1a696daf105b2a55068a330054ce8",
@@ -243,7 +243,7 @@
    "a": 2.05,
    "over": 1.765,
    "under": 2.0,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "b26692ad46335f7642e4b2f472207ab9",
@@ -254,10 +254,10 @@
    "books": 20,
    "h": 2.1,
    "d": 3.5,
-   "a": 3.2,
+   "a": 3.225,
    "over": 1.75,
-   "under": 2.06,
-   "fetched": "2027-01-01T11:26:19Z"
+   "under": 2.05,
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "81ef702a63079e4c43f7d5946bc4efb7",
@@ -267,11 +267,11 @@
    "away": "Manchester City",
    "books": 20,
    "h": 3.2,
-   "d": 3.6,
+   "d": 3.575,
    "a": 2.1,
    "over": 1.73,
    "under": 2.08,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "78e49eb1ce1717190332ff4e7c3292dd",
@@ -285,7 +285,7 @@
    "a": 3.225,
    "over": null,
    "under": null,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "5989cb804a326578e5d9954b63be7652",
@@ -295,11 +295,11 @@
    "away": "Wigan Athletic",
    "books": 18,
    "h": 1.5,
-   "d": 4.33,
+   "d": 4.315,
    "a": 5.0,
    "over": null,
    "under": null,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "88c020ccd5093c0760b54eb0779b121a",
@@ -313,7 +313,7 @@
    "a": 3.9,
    "over": 1.57,
    "under": 2.28,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "eddf539e1f619b23d4ec9c219580ae90",
@@ -327,7 +327,7 @@
    "a": 2.25,
    "over": 1.8,
    "under": 1.9,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
   },
   {
    "id": "7f72bdc311e0ab1be1ae060eda1301fd",
@@ -337,11 +337,235 @@
    "away": "Arsenal",
    "books": 18,
    "h": 13.0,
-   "d": 6.875,
+   "d": 6.9,
    "a": 1.155,
    "over": null,
    "under": null,
-   "fetched": "2027-01-01T11:26:19Z"
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "77fe76ac94cace72c9ea1f31ecb512ad",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T12:15:00Z",
+   "home": "Bolton Wanderers",
+   "away": "Burnley",
+   "books": 17,
+   "h": 2.4,
+   "d": 3.4,
+   "a": 2.62,
+   "over": 1.64,
+   "under": 2.18,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "3d5a575754f54b6cae0037acd46c5096",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T12:15:00Z",
+   "home": "Newport County",
+   "away": "Swansea City",
+   "books": 17,
+   "h": 5.5,
+   "d": 4.33,
+   "a": 1.45,
+   "over": 1.66,
+   "under": 2.14,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "ded1e2d0dc7c3a1f9a200d8b0966ae87",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T12:15:00Z",
+   "home": "Shrewsbury Town",
+   "away": "Birmingham City",
+   "books": 17,
+   "h": 6.5,
+   "d": 4.5,
+   "a": 1.4,
+   "over": 1.65,
+   "under": 2.15,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "f1d94bde39722c0055f6f8ba4c3f6298",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T12:15:00Z",
+   "home": "Sunderland",
+   "away": "Middlesbrough",
+   "books": 17,
+   "h": 2.15,
+   "d": 3.35,
+   "a": 3.1,
+   "over": 1.86,
+   "under": 1.81,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "9fe4bf11847c084811eccb1aeb519ea4",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T15:00:00Z",
+   "home": "Barnet FC",
+   "away": "York City FC",
+   "books": 11,
+   "h": 1.95,
+   "d": 3.6,
+   "a": 3.3,
+   "over": 1.65,
+   "under": 2.17,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "09fd9083b3f29123ddd0b358f82001b5",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T15:00:00Z",
+   "home": "Blackpool",
+   "away": "Queens Park Rangers",
+   "books": 13,
+   "h": 4.5,
+   "d": 4.1,
+   "a": 1.62,
+   "over": null,
+   "under": null,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "fc418ef1f0c00f6f653eefcec8d3bdaf",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T15:00:00Z",
+   "home": "Charlton Athletic",
+   "away": "Rotherham United",
+   "books": 14,
+   "h": 1.37,
+   "d": 4.75,
+   "a": 6.65,
+   "over": 1.62,
+   "under": 2.2,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "e9d73ea3cd4e994f45882e047a5b1223",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T15:00:00Z",
+   "home": "Crewe Alexandra",
+   "away": "Notts County FC",
+   "books": 11,
+   "h": 3.25,
+   "d": 3.7,
+   "a": 1.92,
+   "over": 1.61,
+   "under": 2.23,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "5327dc09f7e5e841cfdbe595cf6c2945",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T15:00:00Z",
+   "home": "Fulham",
+   "away": "Brighton and Hove Albion",
+   "books": 14,
+   "h": 4.0,
+   "d": 3.6,
+   "a": 1.79,
+   "over": 1.765,
+   "under": 1.935,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "9236feb00d3a6c1cc5a53c8c7ae88aab",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T15:00:00Z",
+   "home": "Ipswich Town",
+   "away": "Bournemouth",
+   "books": 15,
+   "h": 4.0,
+   "d": 3.8,
+   "a": 1.71,
+   "over": 1.5,
+   "under": 2.45,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "4c2ff3e373082a6d2dd8b9436f30b4d8",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T15:00:00Z",
+   "home": "Leyton Orient",
+   "away": "Chesterfield FC",
+   "books": 11,
+   "h": 2.15,
+   "d": 3.5,
+   "a": 2.9,
+   "over": 1.63,
+   "under": 2.2,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "6e5f1d66e88cc2a3c306292533f49ac1",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T15:00:00Z",
+   "home": "Luton Town",
+   "away": "Portsmouth",
+   "books": 11,
+   "h": 2.5,
+   "d": 3.4,
+   "a": 2.55,
+   "over": 1.8,
+   "under": 1.89,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "2c28bdcb4e96741d8ff78649797e92b5",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T15:00:00Z",
+   "home": "Milton Keynes Dons",
+   "away": "Cardiff City",
+   "books": 14,
+   "h": 2.61,
+   "d": 3.8,
+   "a": 2.25,
+   "over": null,
+   "under": null,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "d4b2d03aa2587038659564e34e846521",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T15:00:00Z",
+   "home": "Sheffield United",
+   "away": "Lincoln City",
+   "books": 14,
+   "h": 1.75,
+   "d": 3.6,
+   "a": 4.0,
+   "over": 1.815,
+   "under": 1.885,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "5f5cdbee7b6fe786ac9155549bab8f98",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T17:15:00Z",
+   "home": "Nottingham Forest",
+   "away": "Liverpool",
+   "books": 16,
+   "h": 3.1,
+   "d": 3.5,
+   "a": 2.08,
+   "over": 1.7,
+   "under": 2.08,
+   "fetched": "2027-01-01T17:23:07Z"
+  },
+  {
+   "id": "ebdd861adaabb2ade4024dc385a14dfe",
+   "comp": "FA Cup",
+   "kickoff": "2027-01-09T17:15:00Z",
+   "home": "Wrexham AFC",
+   "away": "Watford",
+   "books": 16,
+   "h": 1.74,
+   "d": 3.6,
+   "a": 4.1,
+   "over": 1.805,
+   "under": 1.89,
+   "fetched": "2027-01-01T17:23:07Z"
   }
  ]
 }
